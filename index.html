@@ -12,8 +12,20 @@
   .shade { position: fixed; inset: 0; background: rgba(0,0,0,0.15); }
   .wrap { position: relative; height: 100%; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr auto; gap: 12px; padding: 12px; }
   .panel { background: rgba(0,0,0,0.18); border-radius: 14px; overflow: hidden; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
-  .cal { grid-row: 1; grid-column: 1; background: transparent; }
-  .cal iframe { width: 100%; height: 100%; border: 0; background: #fff; opacity: 0.80; }
+  .cal { grid-row: 1; grid-column: 1; background: #fafafa; color: #222; text-shadow: none; display: flex; flex-direction: column; padding: 8px; min-height: 0; }
+  .hd, .ad, .gr { display: grid; grid-template-columns: 44px repeat(7, 1fr); }
+  .hd div { text-align: center; font-size: 0.85rem; color: #777; padding-bottom: 4px; }
+  .hd b { display: block; font-size: 1.2rem; font-weight: 500; color: #222; }
+  .hd .today b { color: #2563eb; }
+  .ad div { min-width: 0; padding: 0 1px 2px; }
+  .ad span { display: block; background: #2563eb; color: #fff; border-radius: 5px; font-size: 0.75rem; padding: 1px 4px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; }
+  .gr { flex: 1; min-height: 0; }
+  .hrs, .col { position: relative; }
+  .col { border-left: 1px solid #e8e8e8; }
+  .col.today { background: #eef4ff; }
+  .hrs span { position: absolute; right: 6px; font-size: 0.7rem; color: #999; }
+  .line { position: absolute; left: 0; right: 0; border-top: 1px solid #e8e8e8; }
+  .ev { position: absolute; overflow: hidden; background: #dbeafe; border-left: 3px solid #2563eb; border-radius: 5px; font-size: 0.8rem; line-height: 1.15; padding: 2px 3px; }
   .side { grid-row: 1; grid-column: 2; display: flex; flex-direction: column; padding: 10px 12px; min-height: 0; }
   .clock { text-align: center; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.25); }
   #time { font-size: 4.2rem; font-weight: 300; line-height: 1.05; }
@@ -70,7 +82,9 @@
 
 <div class="wrap">
   <div class="panel cal">
-    <iframe src="https://calendar.google.com/calendar/embed?src=115f7abcb867b977b2c517b33981950dcc2f0cad2a311c25657f239303a2f6fd%40group.calendar.google.com&ctz=America%2FDenver&mode=WEEK"></iframe>
+    <div class="hd" id="hd"></div>
+    <div class="ad" id="ad"></div>
+    <div class="gr" id="gr"></div>
   </div>
   <div class="panel side">
     <div class="clock">
@@ -103,6 +117,49 @@ const PHOTOS = [
   'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=70',
   'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=70'
 ];
+
+// ---- Week calendar ----
+const CALENDAR_URL = 'PASTE_YOUR_SCRIPT_URL_HERE';
+const FIRST = 8, LAST = 21;   // 8 a.m. to 9 p.m.
+let events = [];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const pct = h => (h - FIRST) / (LAST - FIRST) * 100;
+function draw() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  let hd = '<div></div>', ad = '<div></div>', gr = '<div class="hrs">';
+  for (let h = FIRST + 1; h < LAST; h++) gr += '<span style="top:calc(' + pct(h) + '% - 6px)">' + (h % 12 || 12) + (h < 12 ? 'a' : 'p') + '</span>';
+  gr += '</div>';
+  for (let i = 0; i < 7; i++) {
+    const day = new Date(today); day.setDate(today.getDate() - today.getDay() + i);
+    const next = new Date(day); next.setDate(day.getDate() + 1);
+    const t = +day === +today ? ' today' : '';
+    hd += '<div class="' + t + '">' + day.toLocaleDateString([], { weekday: 'short' }) + '<b>' + day.getDate() + '</b></div>';
+    const mine = events.filter(e => e.s < next && e.e > day);
+    ad += '<div>' + mine.filter(e => e.a).map(e => '<span>' + esc(e.t) + '</span>').join('') + '</div>';
+    gr += '<div class="col' + t + '">';
+    for (let h = FIRST; h < LAST; h++) gr += '<div class="line" style="top:' + pct(h) + '%"></div>';
+    const hour = d => d <= day ? 0 : d >= next ? 24 : d.getHours() + d.getMinutes() / 60;
+    const timed = mine.filter(e => !e.a && hour(e.e) > FIRST && hour(e.s) < LAST).sort((x, y) => x.s - y.s);
+    const ends = [];
+    timed.forEach(e => { let c = ends.findIndex(v => v <= e.s); if (c < 0) c = ends.length; ends[c] = e.e; e.c = c; });
+    timed.forEach(e => {
+      const a = Math.max(hour(e.s), FIRST), b = Math.min(hour(e.e), LAST), w = 100 / ends.length;
+      gr += '<div class="ev" style="top:' + pct(a) + '%;height:' + Math.max(pct(b) - pct(a), 4) + '%;left:' + (e.c * w) + '%;width:' + w + '%">' + esc(e.t) + '</div>';
+    });
+    gr += '</div>';
+  }
+  document.getElementById('hd').innerHTML = hd;
+  document.getElementById('ad').innerHTML = ad;
+  document.getElementById('gr').innerHTML = gr;
+}
+async function loadCalendar() {
+  try {
+    const list = await (await fetch(CALENDAR_URL)).json();
+    events = list.map(e => ({ t: e.t, a: e.a, s: new Date(e.s), e: new Date(e.e) }));
+  } catch (err) { /* keep the last events, retry later */ }
+  draw();
+}
+draw(); loadCalendar(); setInterval(loadCalendar, 5 * 60 * 1000);
 
 // ---- Clock ----
 function tick() {
