@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@500&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; background: #000; color: #fff; font-family: -apple-system, Roboto, Helvetica, Arial, sans-serif; }
   .bg { position: fixed; inset: 0; background-size: cover; background-position: center; transition: opacity 2s ease; opacity: 0; }
@@ -73,6 +74,31 @@
   @keyframes flash { 0%, 60%, 70%, 100% { opacity: 0; } 62%, 66% { opacity: 1; } }
   .fogbar { position: absolute; left: 0; width: 70px; height: 6px; border-radius: 6px; background: rgba(255,255,255,0.6); animation: fogmove 5s ease-in-out infinite alternate; }
   @keyframes fogmove { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+  .wrap { grid-template-columns: 2.6fr 1fr; }
+  .cal { background: rgba(252,249,242,0.75); color: #15130f; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 0 4px 6px; font-size: 0.85rem; }
+  .bar h1, .hd div, .hd b { font-family: Newsreader, Georgia, serif; font-weight: 500; }
+  .bar h1 { font-size: 2rem; }
+  .bar button { background: none; border: 0; font-size: 1.6rem; padding: 0 8px; color: #15130f; }
+  .bar #now { font-size: 0.9rem; border: 1px solid #444; border-radius: 6px; padding: 4px 12px; }
+  .key { margin-left: auto; }
+  .key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 4px 0 10px; }
+  .hd, .ad, .gr { grid-template-columns: 52px repeat(7, 1fr); }
+  .hd div { color: #15130f; font-size: 1rem; }
+  .hd b { font-size: 2rem; line-height: 1; color: #15130f; }
+  .col, .col.today { border: 0; background: none; }
+  .hd .today b { color: #2563eb; }
+  .line { border-color: #cfcac0; }
+  .hrs span { color: #15130f; font-weight: 600; }
+  .ev { background: #fbf0d6; border: 0; border-top: 5px solid #8a8a8a; border-radius: 0; margin-left: 2px; font-weight: 700; }
+  .ev small { display: block; font-weight: 500; }
+  .ad span { background: #8a8a8a; }
+  .ev.k11, .k11 i { border-color: #f4433a; }
+  .ev.k9 { border-color: #0b4ff0; }
+  .ev.k10 { border-color: #238a23; }
+  .ad .k11, .key .k11 { background: #f4433a; }
+  .ad .k9, .key .k9 { background: #0b4ff0; }
+  .ad .k10, .key .k10 { background: #238a23; }
 </style>
 </head>
 <body>
@@ -82,6 +108,8 @@
 
 <div class="wrap">
   <div class="panel cal">
+    <div class="bar"><button id="prev">&#8249;</button><h1 id="month"></h1><button id="next">&#8250;</button><button id="now">Today</button>
+      <span class="key"><i class="k11"></i>Work<i class="k9"></i>Family<i class="k10"></i>Fitness</span></div>
     <div class="hd" id="hd"></div>
     <div class="ad" id="ad"></div>
     <div class="gr" id="gr"></div>
@@ -121,21 +149,22 @@ const PHOTOS = [
 // ---- Week calendar ----
 const CALENDAR_URL = 'PASTE_YOUR_SCRIPT_URL_HERE';
 const FIRST = 8, LAST = 21;   // 8 a.m. to 9 p.m.
-let events = [];
+let events = [], week = 0;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const pct = h => (h - FIRST) / (LAST - FIRST) * 100;
 function draw() {
   const today = new Date(); today.setHours(0,0,0,0);
   let hd = '<div></div>', ad = '<div></div>', gr = '<div class="hrs">';
-  for (let h = FIRST + 1; h < LAST; h++) gr += '<span style="top:calc(' + pct(h) + '% - 6px)">' + (h % 12 || 12) + (h < 12 ? 'a' : 'p') + '</span>';
+  for (let h = FIRST; h < LAST; h++) gr += '<span style="top:calc(' + pct(h) + '% - 6px)">' + (h % 12 || 12) + (h < 12 ? ' AM' : ' PM') + '</span>';
   gr += '</div>';
   for (let i = 0; i < 7; i++) {
-    const day = new Date(today); day.setDate(today.getDate() - today.getDay() + i);
+    const day = new Date(today); day.setDate(today.getDate() - (today.getDay() + 6) % 7 + week * 7 + i);
+    if (i === 0) document.getElementById('month').textContent = day.toLocaleDateString([], { month: 'long', year: 'numeric' });
     const next = new Date(day); next.setDate(day.getDate() + 1);
     const t = +day === +today ? ' today' : '';
     hd += '<div class="' + t + '">' + day.toLocaleDateString([], { weekday: 'short' }) + '<b>' + day.getDate() + '</b></div>';
     const mine = events.filter(e => e.s < next && e.e > day);
-    ad += '<div>' + mine.filter(e => e.a).map(e => '<span>' + esc(e.t) + '</span>').join('') + '</div>';
+    ad += '<div>' + mine.filter(e => e.a).map(e => '<span class="k' + e.k + '">' + esc(e.t) + '</span>').join('') + '</div>';
     gr += '<div class="col' + t + '">';
     for (let h = FIRST; h < LAST; h++) gr += '<div class="line" style="top:' + pct(h) + '%"></div>';
     const hour = d => d <= day ? 0 : d >= next ? 24 : d.getHours() + d.getMinutes() / 60;
@@ -144,7 +173,7 @@ function draw() {
     timed.forEach(e => { let c = ends.findIndex(v => v <= e.s); if (c < 0) c = ends.length; ends[c] = e.e; e.c = c; });
     timed.forEach(e => {
       const a = Math.max(hour(e.s), FIRST), b = Math.min(hour(e.e), LAST), w = 100 / ends.length;
-      gr += '<div class="ev" style="top:' + pct(a) + '%;height:' + Math.max(pct(b) - pct(a), 4) + '%;left:' + (e.c * w) + '%;width:' + w + '%">' + esc(e.t) + '</div>';
+      gr += '<div class="ev k' + e.k + '" style="top:' + pct(a) + '%;height:' + Math.max(pct(b) - pct(a), 4) + '%;left:' + (e.c * w) + '%;width:' + w + '%">' + esc(e.t) + '<small>' + [e.s, e.e].map(d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(':00', '')).join(' – ') + '</small></div>';
     });
     gr += '</div>';
   }
@@ -155,10 +184,11 @@ function draw() {
 async function loadCalendar() {
   try {
     const list = await (await fetch(CALENDAR_URL)).json();
-    events = list.map(e => ({ t: e.t, a: e.a, s: new Date(e.s), e: new Date(e.e) }));
+    events = list.map(e => ({ t: e.t, a: e.a, k: e.k, s: new Date(e.s), e: new Date(e.e) }));
   } catch (err) { /* keep the last events, retry later */ }
   draw();
 }
+['prev', 'now', 'next'].forEach((id, i) => document.getElementById(id).onclick = () => { week = i === 1 ? 0 : week + i - 1; draw(); });
 draw(); loadCalendar(); setInterval(loadCalendar, 5 * 60 * 1000);
 
 // ---- Clock ----
