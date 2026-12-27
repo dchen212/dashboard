@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #000; color: #fff; font-family: -apple-system, Roboto, Helvetica, Arial, sans-serif; }
+  .bg { position: fixed; inset: 0; background-size: cover; background-position: center; transition: opacity 2s ease; opacity: 0; }
+  .bg.show { opacity: 1; }
+  .shade { position: fixed; inset: 0; background: rgba(0,0,0,0.35); }
+  .wrap { position: relative; height: 100%; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr auto; gap: 16px; padding: 16px; }
+  .panel { background: rgba(15,15,20,0.65); border-radius: 16px; backdrop-filter: blur(6px); overflow: hidden; }
+  .cal { grid-row: 1; grid-column: 1; }
+  .cal iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  .clock { grid-row: 1; grid-column: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16px; }
+  #time { font-size: 4.5rem; font-weight: 300; }
+  #date { font-size: 1.4rem; margin-top: 8px; opacity: 0.85; }
+  .cities { grid-row: 2; grid-column: 1 / span 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .city { padding: 14px; text-align: center; }
+  .city .name { font-size: 1.1rem; opacity: 0.85; }
+  .city .temp { font-size: 2.6rem; font-weight: 300; margin: 4px 0; }
+  .city .desc { font-size: 1rem; opacity: 0.8; }
+  .city .local { font-size: 0.9rem; opacity: 0.6; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="bg" id="bgA"></div>
+<div class="bg" id="bgB"></div>
+<div class="shade"></div>
+
+<div class="wrap">
+  <div class="panel cal">
+    <iframe src="YOUR_CALENDAR_EMBED_URL"></iframe>
+  </div>
+  <div class="panel clock">
+    <div id="time">--:--</div>
+    <div id="date"></div>
+  </div>
+  <div class="cities" id="cities"></div>
+</div>
+
+<script>
+// ---- Settings you can change ----
+const CITIES = [
+  { name: 'South Jordan, UT', lat: 40.5622, lon: -111.9297, tz: 'America/Denver' },
+  { name: 'Anaheim, CA',      lat: 33.8366, lon: -117.9143, tz: 'America/Los_Angeles' },
+  { name: 'Hong Kong',        lat: 22.3193, lon: 114.1694, tz: 'Asia/Hong_Kong' }
+];
+const PHOTO_SECONDS = 45;
+const WEATHER_MINUTES = 15;
+// Free nature photos from Unsplash (swap in your own anytime)
+const PHOTOS = [
+  'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=70',
+  'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920&q=70',
+  'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=70',
+  'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=70',
+  'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=70'
+];
+
+// ---- Clock ----
+function tick() {
+  const now = new Date();
+  document.getElementById('time').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  document.getElementById('date').textContent = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+}
+tick(); setInterval(tick, 10000);
+
+// ---- Photo rotation (two layers cross-fade) ----
+let idx = 0, front = true;
+const layers = [document.getElementById('bgA'), document.getElementById('bgB')];
+function nextPhoto() {
+  const url = PHOTOS[idx % PHOTOS.length]; idx++;
+  const target = front ? layers[0] : layers[1];
+  const other = front ? layers[1] : layers[0];
+  const img = new Image();
+  img.onload = () => {
+    target.style.backgroundImage = 'url(' + url + ')';
+    target.classList.add('show');
+    other.classList.remove('show');
+    front = !front;
+  };
+  img.src = url;
+}
+nextPhoto(); setInterval(nextPhoto, PHOTO_SECONDS * 1000);
+
+// ---- Weather (Open-Meteo, free, no key) ----
+const CODES = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+const box = document.getElementById('cities');
+CITIES.forEach((c, i) => {
+  box.insertAdjacentHTML('beforeend', '<div class="panel city" id="c' + i + '"><div class="name">' + c.name + '</div><div class="temp">--°</div><div class="desc"></div><div class="local"></div></div>');
+});
+async function weather() {
+  for (let i = 0; i < CITIES.length; i++) {
+    const c = CITIES[i];
+    try {
+      const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon + '&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=auto';
+      const r = await fetch(u); const d = await r.json();
+      const el = document.getElementById('c' + i);
+      el.querySelector('.temp').textContent = Math.round(d.current.temperature_2m) + '°F';
+      el.querySelector('.desc').textContent = CODES[d.current.weather_code] || '';
+      el.querySelector('.local').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: c.tz });
+    } catch (e) { /* try again next cycle */ }
+  }
+}
+weather(); setInterval(weather, WEATHER_MINUTES * 60 * 1000);
+</script>
+</body>
+</html>
