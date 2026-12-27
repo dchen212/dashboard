@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
 <meta charset="UTF-8">
@@ -15,9 +14,7 @@
 <style>
 
 /* =========================================================
-   FAMILY DASHBOARD
-   VERSION 2.2
-   RESPONSIVE FROSTED GLASS
+   FAMILY DASHBOARD V2.3
    ========================================================= */
 
 * {
@@ -26,51 +23,50 @@
 
 :root {
 
-  --gap: clamp(10px, 1.15vw, 32px);
+  --gap: clamp(8px, 1.35vmin, 26px);
 
-  --radius: clamp(16px, 1.45vw, 38px);
+  --radius: clamp(14px, 1.9vmin, 32px);
 
-  --padding: clamp(14px, 1.5vw, 40px);
+  --padding: clamp(12px, 1.8vmin, 30px);
 
   --blur: 22px;
 
-  --saturation: 140%;
+  --glass-dark: rgba(13,29,51,.30);
 
-  --glass-dark: rgba(13, 29, 51, .30);
+  --glass-light: rgba(248,248,245,.40);
 
-  --glass-light: rgba(248, 248, 245, .40);
+  --border: rgba(255,255,255,.42);
 
-  --glass-border: rgba(255, 255, 255, .42);
+  --highlight: rgba(255,255,255,.20);
 
-  --glass-highlight: rgba(255, 255, 255, .20);
+  --shadow: rgba(0,12,36,.14);
 
-  --glass-shadow: rgba(0, 12, 36, .14);
-
-  --event-background: rgba(255, 255, 255, .56);
+  --event-bg: rgba(255,255,255,.56);
 
   --calendar-text: #122238;
 
-  --calendar-muted: #293b51;
+  --muted: #293b51;
 
-  --white: #ffffff;
+  --separator: rgba(255,255,255,.27);
 
-  --separator: rgba(255, 255, 255, .29);
-
-  --blue: #4285f4;
+  --blue: #287bff;
 
 }
 
 html,
 body {
+
   margin: 0;
+
   min-height: 100%;
+
 }
 
 body {
 
   background: #243950;
 
-  color: var(--white);
+  color: white;
 
   font-family:
     -apple-system,
@@ -80,9 +76,13 @@ body {
     Arial,
     sans-serif;
 
-  font-size: clamp(14px, 1.17vw, 42px);
+  font-size: clamp(
+    13px,
+    min(1.18vw, 1.95vh),
+    42px
+  );
 
-  line-height: 1.3;
+  line-height: 1.25;
 
   -webkit-font-smoothing: antialiased;
 
@@ -94,17 +94,16 @@ h1,
 h2,
 h3,
 p {
+
   margin: 0;
+
 }
 
 h1,
 h2,
 h3 {
 
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
+  font-family: Georgia, "Times New Roman", serif;
 
   font-weight: 600;
 
@@ -118,33 +117,33 @@ button {
 
   color: inherit;
 
+  cursor: pointer;
+
   background: transparent;
 
   border: none;
 
   border-radius: .5em;
 
-  cursor: pointer;
-
   padding: .3em .5em;
-
-  transition: background .25s ease;
 
 }
 
 button:hover,
 button:focus-visible {
 
-  background: rgba(135, 170, 220, .25);
+  background: rgba(125,165,230,.25);
 
 }
 
 [hidden] {
+
   display: none !important;
+
 }
 
 /* =========================================================
-   BACKGROUND PHOTOGRAPHY
+   BACKGROUND
    ========================================================= */
 
 .bg {
@@ -170,7 +169,9 @@ button:focus-visible {
 }
 
 .bg.show {
+
   opacity: 1;
+
 }
 
 #wash {
@@ -184,103 +185,80 @@ button:focus-visible {
   pointer-events: none;
 
   background:
+
     linear-gradient(
       150deg,
-      rgba(10, 25, 43, .04),
-      rgba(10, 25, 43, .12),
-      rgba(10, 25, 43, .29)
+      rgba(10,25,43,.04),
+      rgba(10,25,43,.12),
+      rgba(10,25,43,.29)
     );
 
   transition: background-color 15s ease;
 
 }
 
-/* =========================================================
-   MORNING
-   ========================================================= */
-
 body.morning #wash {
 
-  background-color: rgba(255, 160, 92, .12);
+  background-color: rgba(255,160,92,.12);
 
 }
 
 body.morning .bg {
 
-  filter:
-    brightness(1.03)
-    saturate(1.08);
+  filter: brightness(1.03) saturate(1.08);
 
 }
-
-/* =========================================================
-   DAYTIME
-   ========================================================= */
 
 body.day .bg {
 
-  filter:
-    brightness(1)
-    saturate(1.04);
+  filter: brightness(1) saturate(1.04);
 
 }
 
-/* =========================================================
-   EVENING
-   ========================================================= */
-
 body.evening #wash {
 
-  background-color: rgba(255, 119, 60, .16);
+  background-color: rgba(255,119,60,.16);
 
 }
 
 body.evening .bg {
 
-  filter:
-    brightness(.88)
-    saturate(1.12);
+  filter: brightness(.88) saturate(1.12);
 
 }
 
-/* =========================================================
-   NIGHTTIME
-   ========================================================= */
-
 body.night {
 
-  --glass-dark: rgba(6, 20, 45, .32);
+  --glass-dark: rgba(6,20,45,.32);
 
-  --glass-light: rgba(12, 29, 59, .35);
+  --glass-light: rgba(12,29,59,.35);
 
-  --glass-border: rgba(193, 220, 255, .29);
+  --border: rgba(193,220,255,.29);
 
-  --glass-highlight: rgba(180, 215, 255, .11);
+  --highlight: rgba(180,215,255,.11);
 
-  --event-background: rgba(111, 158, 232, .20);
+  --event-bg: rgba(111,158,232,.20);
 
   --calendar-text: #f4f8ff;
 
-  --calendar-muted: #dce8fc;
+  --muted: #dce8fc;
 
 }
 
 body.night .bg {
 
-  filter:
-    brightness(.48)
-    saturate(.85);
+  filter: brightness(.48) saturate(.85);
 
 }
 
 body.night #wash {
 
-  background-color: rgba(4, 18, 51, .36);
+  background-color: rgba(4,18,51,.36);
 
 }
 
 /* =========================================================
-   RESPONSIVE DASHBOARD GRID
+   MAIN RESPONSIVE GRID
    ========================================================= */
 
 .dashboard {
@@ -288,7 +266,7 @@ body.night #wash {
   display: grid;
 
   grid-template-columns:
-    minmax(0, 2.15fr)
+    minmax(0, 2.05fr)
     minmax(0, 1fr);
 
   grid-template-rows:
@@ -303,15 +281,11 @@ body.night #wash {
 
   padding: var(--gap);
 
-  padding-top:
-    max(var(--gap), env(safe-area-inset-top));
+  height: 100vh;
 
-  padding-bottom:
-    max(var(--gap), env(safe-area-inset-bottom));
+  height: 100dvh;
 
-  min-height: 100vh;
-
-  min-height: 100dvh;
+  min-height: 0;
 
 }
 
@@ -323,9 +297,17 @@ body.night #wash {
 
   flex-direction: column;
 
+  justify-content: flex-start;
+
   gap: var(--gap);
 
   min-width: 0;
+
+  min-height: 0;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
 
 }
 
@@ -334,6 +316,8 @@ body.night #wash {
   grid-area: sidebar;
 
   min-width: 0;
+
+  min-height: 0;
 
 }
 
@@ -359,32 +343,32 @@ body.night #wash {
 
   border-radius: var(--radius);
 
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
 
   background:
 
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, .095),
-      rgba(255, 255, 255, .018) 50%,
-      rgba(255, 255, 255, .035)
+      rgba(255,255,255,.095),
+      rgba(255,255,255,.018) 50%,
+      rgba(255,255,255,.035)
     ),
 
     var(--glass-dark);
 
   backdrop-filter:
     blur(var(--blur))
-    saturate(var(--saturation));
+    saturate(140%);
 
   -webkit-backdrop-filter:
     blur(var(--blur))
-    saturate(var(--saturation));
+    saturate(140%);
 
   box-shadow:
 
-    0 8px 32px var(--glass-shadow),
+    0 8px 32px var(--shadow),
 
-    inset 0 1px 0 var(--glass-highlight),
+    inset 0 1px 0 var(--highlight),
 
     inset 1px 0 0 rgba(255,255,255,.05),
 
@@ -395,8 +379,8 @@ body.night #wash {
 
   transition:
     background-color 8s ease,
-    border-color 8s ease,
-    color 8s ease;
+    color 8s ease,
+    border-color 8s ease;
 
 }
 
@@ -424,11 +408,9 @@ body.night #wash {
 
 }
 
-/* =========================================================
-   CALENDAR GLASS
-   ========================================================= */
-
 .calendar {
+
+  flex: 0 0 auto;
 
   background:
 
@@ -454,10 +436,6 @@ body.night #wash {
 
 }
 
-/* =========================================================
-   FALLBACK FOR BROWSERS WITHOUT BACKDROP BLUR
-   ========================================================= */
-
 @supports not (
   (backdrop-filter: blur(1px)) or
   (-webkit-backdrop-filter: blur(1px))
@@ -465,26 +443,26 @@ body.night #wash {
 
   .panel {
 
-    background: rgba(19, 37, 61, .76);
+    background: rgba(19,37,61,.76);
 
   }
 
   .calendar {
 
-    background: rgba(245, 247, 250, .82);
+    background: rgba(245,247,250,.82);
 
   }
 
   .night .calendar {
 
-    background: rgba(12, 29, 58, .78);
+    background: rgba(12,29,58,.78);
 
   }
 
 }
 
 /* =========================================================
-   CALENDAR
+   CALENDAR HEADER
    ========================================================= */
 
 .calendar-header {
@@ -493,15 +471,15 @@ body.night #wash {
 
   align-items: center;
 
-  gap: .6em;
+  gap: .65em;
 
-  margin-bottom: .95em;
+  margin-bottom: .85em;
 
 }
 
 .calendar-header h1 {
 
-  font-size: 2.45em;
+  font-size: 2.35em;
 
   line-height: 1.1;
 
@@ -510,7 +488,7 @@ body.night #wash {
 #prev,
 #next {
 
-  font-size: 1.75em;
+  font-size: 1.7em;
 
   padding: .1em .3em;
 
@@ -520,9 +498,9 @@ body.night #wash {
 
   border: 1px solid currentColor;
 
-  font-size: .82em;
+  font-size: .83em;
 
-  opacity: .82;
+  opacity: .85;
 
   padding: .35em .75em;
 
@@ -554,24 +532,28 @@ body.night #wash {
 
 .dot {
 
+  display: inline-block;
+
   width: .75em;
 
   height: .75em;
 
   border-radius: .2em;
 
-  display: inline-block;
-
 }
+
+/* =========================================================
+   WEEKLY CALENDAR
+   ========================================================= */
 
 .week {
 
   display: grid;
 
   grid-template-columns:
-    repeat(7, minmax(0, 1fr));
+    repeat(7,minmax(0,1fr));
 
-  gap: .48em;
+  gap: .42em;
 
 }
 
@@ -579,17 +561,19 @@ body.night #wash {
 
   min-width: 0;
 
+  padding: .25em;
+
+  border: 1px solid transparent;
+
+  border-radius: .8em;
+
 }
 
 .day {
 
-  padding: .45em .1em;
-
-  border-radius: .7em;
-
   text-align: center;
 
-  margin-bottom: .65em;
+  margin-bottom: .55em;
 
 }
 
@@ -605,79 +589,108 @@ body.night #wash {
 
 .day-number {
 
-  display: block;
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  width: 1.55em;
+
+  height: 1.55em;
+
+  margin: .12em auto;
 
   font-family: Georgia, serif;
 
-  font-size: 2.15em;
+  font-size: 2em;
 
   font-weight: 600;
 
-  line-height: 1.15;
+  line-height: 1;
+
+  border-radius: 50%;
 
 }
 
-.day.today {
+.month-marker {
 
-  background: rgba(54, 133, 255, .25);
+  display: block;
 
-  box-shadow:
-    inset 0 0 0 1px rgba(66,133,244,.25);
+  font-size: .72em;
 
-}
-
-.night .day.today {
-
-  background: rgba(46, 116, 239, .32);
-
-  box-shadow:
-    inset 0 0 0 1px rgba(91,160,255,.55);
-
-}
-
-.day.weekend {
-
-  opacity: .88;
+  font-weight: 500;
 
 }
 
 /* =========================================================
-   CONTENT-AWARE CALENDAR SIZING
+   TODAY INDICATOR
    ========================================================= */
 
-.calendar.empty {
+.column.today {
 
-  min-height: 0;
+  background: rgba(40,123,255,.13);
 
-}
-
-.calendar.quiet {
-
-  min-height: 24vh;
+  border-color: rgba(40,123,255,.42);
 
 }
 
-.calendar.normal {
+.night .column.today {
 
-  min-height: 33vh;
+  background: rgba(40,123,255,.16);
+
+  border-color: rgba(102,166,255,.55);
 
 }
 
-.calendar.busy {
+.today .day-name {
 
-  flex: 1;
+  color: #064fca;
 
-  min-height: 42vh;
+  font-size: .9em;
+
+  font-weight: 750;
+
+  text-transform: uppercase;
+
+  letter-spacing: .08em;
+
+}
+
+.night .today .day-name {
+
+  color: #a9d0ff;
+
+}
+
+.today .day-number {
+
+  background:
+    linear-gradient(
+      145deg,
+      #4194ff,
+      #075ce7
+    );
+
+  color: white;
+
+  text-shadow: none;
+
+  box-shadow:
+
+    0 0 16px rgba(40,123,255,.52),
+
+    0 3px 8px rgba(0,70,180,.23),
+
+    inset 0 1px 0 rgba(255,255,255,.32);
 
 }
 
 /* =========================================================
-   EVENT CARDS
+   CALENDAR EVENT CARDS
    ========================================================= */
 
 .event {
-
-  position: relative;
 
   overflow-wrap: anywhere;
 
@@ -686,7 +699,7 @@ body.night #wash {
   border-top:
     .25em solid var(--event-color);
 
-  background: var(--event-background);
+  background: var(--event-bg);
 
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.12),
@@ -694,7 +707,7 @@ body.night #wash {
 
   margin-bottom: .5em;
 
-  padding: .6em .5em;
+  padding: .65em .5em;
 
 }
 
@@ -702,15 +715,15 @@ body.night #wash {
 
   font-weight: 650;
 
-  font-size: .97em;
+  font-size: 1.06em;
 
-  line-height: 1.2;
+  line-height: 1.22;
 
 }
 
 .event-time {
 
-  font-size: .82em;
+  font-size: .87em;
 
   margin-top: .32em;
 
@@ -722,13 +735,11 @@ body.night #wash {
 
   display: block;
 
-  font-size: .78em;
-
-  font-weight: 450;
+  font-size: .84em;
 
   margin-top: .38em;
 
-  color: var(--calendar-muted);
+  color: var(--muted);
 
   line-height: 1.25;
 
@@ -736,7 +747,7 @@ body.night #wash {
 
 .event.past {
 
-  opacity: .5;
+  opacity: .50;
 
 }
 
@@ -751,7 +762,7 @@ body.night #wash {
 
   font-size: .82em;
 
-  margin-top: .75em;
+  margin-top: .7em;
 
   opacity: .8;
 
@@ -763,23 +774,37 @@ body.night #wash {
 
 }
 
+.calendar.empty .day {
+
+  margin-bottom: 0;
+
+}
+
+.calendar.busy .event {
+
+  padding: .5em .4em;
+
+}
+
 /* =========================================================
-   UP NEXT PANEL
+   UP NEXT
    ========================================================= */
 
 .upcoming {
 
-  margin-top: auto;
+  flex: 0 0 auto;
+
+  margin-top: 0;
 
   padding:
-    clamp(20px, 2vw, 48px)
-    clamp(20px, 2.4vw, 64px);
+    clamp(16px,2.3vmin,42px)
+    clamp(18px,2vw,52px);
 
 }
 
 .section-label {
 
-  font-size: .95em;
+  font-size: .96em;
 
   text-transform: uppercase;
 
@@ -787,9 +812,9 @@ body.night #wash {
 
   font-weight: 650;
 
-  opacity: .88;
+  opacity: .9;
 
-  margin-bottom: .85em;
+  margin-bottom: .75em;
 
 }
 
@@ -814,9 +839,9 @@ body.night #wash {
   min-width: 0;
 
   border-left:
-    .4em solid var(--event-color, #4285f4);
+    .4em solid var(--event-color,#4285f4);
 
-  padding-left: 1.15em;
+  padding-left: 1.1em;
 
   overflow-wrap: anywhere;
 
@@ -824,7 +849,7 @@ body.night #wash {
 
 #event-details h2 {
 
-  font-size: 2.8em;
+  font-size: 2.65em;
 
   line-height: 1.08;
 
@@ -832,7 +857,7 @@ body.night #wash {
 
 #event-details p {
 
-  font-size: 1.33em;
+  font-size: 1.28em;
 
   margin-top: .35em;
 
@@ -846,11 +871,11 @@ body.night #wash {
 
   gap: .45em;
 
-  font-size: 1.07em;
+  font-size: 1.05em;
 
-  opacity: .9;
+  opacity: .92;
 
-  margin-top: .6em;
+  margin-top: .55em;
 
 }
 
@@ -866,7 +891,7 @@ body.night #wash {
 
 #countdown {
 
-  background: rgba(194, 220, 255, .88);
+  background: rgba(194,220,255,.9);
 
   color: #102e60;
 
@@ -876,7 +901,7 @@ body.night #wash {
 
   border-radius: .65em;
 
-  font-size: 1.3em;
+  font-size: 1.25em;
 
   font-weight: 650;
 
@@ -886,7 +911,7 @@ body.night #wash {
 
 #countdown.soon {
 
-  background: rgba(255, 221, 145, .93);
+  background: #ffdf97;
 
   color: #664000;
 
@@ -894,7 +919,7 @@ body.night #wash {
 
 #countdown.urgent {
 
-  background: rgba(255, 178, 169, .95);
+  background: #ffb2a9;
 
   color: #711c15;
 
@@ -902,7 +927,7 @@ body.night #wash {
 
 #countdown.live {
 
-  background: rgba(177, 241, 209, .92);
+  background: #b1f1d1;
 
   color: #145735;
 
@@ -910,9 +935,9 @@ body.night #wash {
 
 #additional-info {
 
-  margin-top: 1.3em;
+  margin-top: 1.1em;
 
-  padding-top: 1em;
+  padding-top: .9em;
 
   border-top: 1px solid var(--separator);
 
@@ -923,7 +948,7 @@ body.night #wash {
 }
 
 /* =========================================================
-   CLOCK
+   WEATHER SIDEBAR
    ========================================================= */
 
 .sidebar {
@@ -934,13 +959,33 @@ body.night #wash {
 
   text-align: center;
 
+  justify-content: space-between;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+
+  font-size: clamp(
+    11px,
+    min(1.05vw,1.75vh),
+    36px
+  );
+
+}
+
+.clock {
+
+  flex-shrink: 0;
+
+  padding-bottom: .75em;
+
 }
 
 #time {
 
-  font-size: 5.2vw;
+  font-size: min(4.8vw,8.2vh);
 
-  line-height: 1.1;
+  line-height: 1.05;
 
   font-weight: 450;
 
@@ -954,16 +999,16 @@ body.night #wash {
 
 #date {
 
-  font-size: 1.3em;
+  font-size: 1.25em;
 
   font-weight: 500;
 
-  margin-top: .4em;
+  margin-top: .35em;
 
 }
 
 /* =========================================================
-   CURRENT WEATHER
+   CURRENT CONDITIONS
    ========================================================= */
 
 .current-weather {
@@ -976,21 +1021,65 @@ body.night #wash {
 
   justify-content: center;
 
-  padding: 1.15em 0;
+  flex-shrink: 0;
 
-  margin-top: 1.2em;
+  padding: .7em 0;
 
   border-top: 1px solid var(--separator);
 
 }
 
+.weather-heading {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: .75em;
+
+  margin-bottom: .5em;
+
+}
+
 .weather-city {
 
-  font-size: 1.3em;
+  font-size: 1.25em;
 
-  font-weight: 450;
+  font-weight: 500;
 
-  margin-bottom: .65em;
+}
+
+#aqi {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: .4em;
+
+  padding: .3em .6em;
+
+  border-radius: 2em;
+
+  background: rgba(0,0,0,.14);
+
+  font-size: .78em;
+
+  white-space: nowrap;
+
+}
+
+.aqi-dot {
+
+  width: .7em;
+
+  height: .7em;
+
+  border-radius: 50%;
+
+  background: var(--aqi-color,#68df94);
 
 }
 
@@ -1002,7 +1091,7 @@ body.night #wash {
 
   justify-content: center;
 
-  gap: 1.25em;
+  gap: 1.35em;
 
 }
 
@@ -1018,9 +1107,9 @@ body.night #wash {
 
 .current-icon svg {
 
-  width: 5.3em;
+  width: 5.7em;
 
-  height: 5.3em;
+  height: 5.7em;
 
 }
 
@@ -1032,25 +1121,171 @@ body.night #wash {
 
   letter-spacing: -.045em;
 
-  line-height: 1.05;
+  line-height: 1.04;
 
 }
 
 .current-condition {
 
-  font-size: 1.24em;
+  font-size: 1.13em;
 
-  margin-top: .3em;
+  margin-top: .25em;
 
 }
 
-.current-extra {
+.feels-like {
 
-  font-size: .88em;
+  font-size: .9em;
 
-  margin-top: .75em;
+  opacity: .85;
+
+  margin-top: .4em;
+
+}
+
+/* =========================================================
+   WEATHER METRICS
+   ========================================================= */
+
+.weather-metrics {
+
+  display: grid;
+
+  grid-template-columns: repeat(3,1fr);
+
+  flex-shrink: 0;
+
+  padding: .7em 0;
+
+  border-top: 1px solid var(--separator);
+
+}
+
+.metric {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: .25em;
+
+}
+
+.metric + .metric {
+
+  border-left: 1px solid var(--separator);
+
+}
+
+.metric-label {
+
+  font-size: .82em;
+
+  font-weight: 450;
+
+  opacity: .83;
+
+}
+
+.metric-value {
+
+  font-size: 1.15em;
+
+  font-weight: 600;
+
+}
+
+/* =========================================================
+   HOURLY FORECAST
+   ========================================================= */
+
+.hourly-section {
+
+  flex-shrink: 0;
+
+  padding: .75em 0;
+
+  border-top: 1px solid var(--separator);
+
+}
+
+.weather-section-title {
+
+  text-align: left;
+
+  font-size: .75em;
+
+  letter-spacing: .12em;
+
+  font-weight: 600;
+
+  opacity: .75;
+
+  text-transform: uppercase;
+
+  margin-bottom: .7em;
+
+}
+
+#hourly {
+
+  display: grid;
+
+  grid-template-columns: repeat(5,1fr);
+
+  gap: .25em;
+
+}
+
+.hour {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-direction: column;
+
+  gap: .25em;
+
+  min-width: 0;
+
+}
+
+.hour-time {
+
+  font-size: .82em;
+
+  white-space: nowrap;
 
   opacity: .9;
+
+}
+
+.hour svg {
+
+  width: 2.65em;
+
+  height: 2.65em;
+
+}
+
+.hour-temp {
+
+  font-size: 1.08em;
+
+  font-weight: 600;
+
+}
+
+.hour-precip {
+
+  font-size: .72em;
+
+  color: #a9d9ff;
 
 }
 
@@ -1062,9 +1297,9 @@ body.night #wash {
 
   display: grid;
 
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-rows: repeat(4,1fr);
 
-  flex: 1;
+  flex: 1 0 auto;
 
 }
 
@@ -1080,7 +1315,7 @@ body.night #wash {
 
   border-top: 1px solid var(--separator);
 
-  padding: .75em .1em;
+  padding: .55em .1em;
 
 }
 
@@ -1096,9 +1331,9 @@ body.night #wash {
 
 .forecast-icon svg {
 
-  width: 3.1em;
+  width: 3.35em;
 
-  height: 3.1em;
+  height: 3.35em;
 
 }
 
@@ -1112,7 +1347,7 @@ body.night #wash {
 
 .forecast-day {
 
-  font-size: 1.15em;
+  font-size: 1.12em;
 
   font-weight: 600;
 
@@ -1120,17 +1355,17 @@ body.night #wash {
 
 .forecast-condition {
 
-  font-size: .87em;
+  font-size: .85em;
 
-  margin-top: .15em;
+  margin-top: .1em;
 
 }
 
 .forecast-precip {
 
-  font-size: .77em;
+  font-size: .76em;
 
-  margin-top: .15em;
+  margin-top: .1em;
 
   opacity: .8;
 
@@ -1144,7 +1379,7 @@ body.night #wash {
 
   white-space: nowrap;
 
-  gap: .45em;
+  gap: .5em;
 
 }
 
@@ -1158,9 +1393,69 @@ body.night #wash {
 
 .low {
 
-  font-size: 1.05em;
+  font-size: 1.07em;
 
   opacity: .75;
+
+}
+
+/* =========================================================
+   SUNRISE AND SUNSET
+   ========================================================= */
+
+#sun-times {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-around;
+
+  flex-shrink: 0;
+
+  padding-top: .75em;
+
+  border-top: 1px solid var(--separator);
+
+  gap: .5em;
+
+}
+
+.sun-time {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: .6em;
+
+}
+
+.sun-time svg {
+
+  width: 2.2em;
+
+  height: 2.2em;
+
+  color: #ffdb9c;
+
+}
+
+.sun-label {
+
+  font-size: .75em;
+
+  opacity: .8;
+
+}
+
+.sun-value {
+
+  font-size: 1em;
+
+  font-weight: 550;
+
+  white-space: nowrap;
 
 }
 
@@ -1175,7 +1470,7 @@ body.night #wash {
   align-items: center;
 
   padding:
-    clamp(12px, 1vw, 32px)
+    clamp(9px,1.25vh,24px)
     .5vw;
 
 }
@@ -1188,7 +1483,7 @@ body.night #wash {
 
   justify-content: center;
 
-  gap: .7em;
+  gap: .65em;
 
   flex: 1;
 
@@ -1214,7 +1509,7 @@ body.night #wash {
 
 .city-time {
 
-  font-size: 1.35em;
+  font-size: 1.33em;
 
   font-weight: 600;
 
@@ -1226,7 +1521,9 @@ body.night #wash {
 
 .city-temp {
 
-  font-size: 1em;
+  font-size: 1.18em;
+
+  font-weight: 600;
 
   white-space: nowrap;
 
@@ -1234,7 +1531,7 @@ body.night #wash {
 
 .city-condition {
 
-  font-size: .82em;
+  font-size: .83em;
 
   opacity: .85;
 
@@ -1246,9 +1543,9 @@ body.night #wash {
 
 .wx-icon {
 
-  overflow: visible;
-
   display: block;
+
+  overflow: visible;
 
   flex-shrink: 0;
 
@@ -1340,7 +1637,7 @@ body.night #wash {
 
 @keyframes wxPulse {
 
-  0%, 100% {
+  0%,100% {
     transform: scale(1);
   }
 
@@ -1352,7 +1649,7 @@ body.night #wash {
 
 @keyframes wxDrift {
 
-  0%, 100% {
+  0%,100% {
     transform: translateX(-3px);
   }
 
@@ -1364,7 +1661,7 @@ body.night #wash {
 
 @keyframes wxDriftBack {
 
-  0%, 100% {
+  0%,100% {
     transform: translateX(4px);
   }
 
@@ -1376,7 +1673,7 @@ body.night #wash {
 
 @keyframes wxFloat {
 
-  0%, 100% {
+  0%,100% {
     transform: translateY(0);
   }
 
@@ -1388,7 +1685,7 @@ body.night #wash {
 
 @keyframes wxTwinkle {
 
-  0%, 100% {
+  0%,100% {
     opacity: .35;
     transform: scale(.8);
   }
@@ -1407,7 +1704,7 @@ body.night #wash {
     opacity: 0;
   }
 
-  20%, 80% {
+  20%,80% {
     opacity: 1;
   }
 
@@ -1446,11 +1743,11 @@ body.night #wash {
 
 @keyframes wxFlash {
 
-  0%, 70%, 76%, 83%, 100% {
+  0%,70%,76%,83%,100% {
     opacity: .15;
   }
 
-  72%, 79% {
+  72%,79% {
     opacity: 1;
   }
 
@@ -1463,7 +1760,7 @@ body.night #wash {
     opacity: 0;
   }
 
-  30%, 70% {
+  30%,70% {
     opacity: .9;
   }
 
@@ -1476,7 +1773,7 @@ body.night #wash {
 
 @keyframes wxFog {
 
-  0%, 100% {
+  0%,100% {
     transform: translateX(-3px);
     opacity: .6;
   }
@@ -1489,24 +1786,18 @@ body.night #wash {
 }
 
 /* =========================================================
-   ULTRAWIDE DISPLAYS
+   ULTRAWIDE SCREENS
    ========================================================= */
 
 @media (min-aspect-ratio: 21/9)
        and (min-width: 1400px) {
 
-  body {
-
-    font-size: clamp(15px, 1vw, 40px);
-
-  }
-
   .dashboard {
 
     grid-template-columns:
-      minmax(0, 1.65fr)
-      minmax(0, 1fr)
-      minmax(0, .9fr);
+      minmax(0,1.65fr)
+      minmax(0,1fr)
+      minmax(0,.95fr);
 
     grid-template-areas:
       "calendar upcoming sidebar"
@@ -1526,15 +1817,21 @@ body.night #wash {
 
     align-self: start;
 
+    max-height: 100%;
+
+    overflow-y: auto;
+
   }
 
   .upcoming {
 
     grid-area: upcoming;
 
-    align-self: center;
+    align-self: start;
 
-    margin: 0;
+    max-height: 100%;
+
+    overflow-y: auto;
 
   }
 
@@ -1546,22 +1843,28 @@ body.night #wash {
 
   }
 
+  .legend {
+
+    display: none;
+
+  }
+
   #event-details h2 {
 
-    font-size: 2.3em;
+    font-size: 2.2em;
 
   }
 
   #time {
 
-    font-size: 3.8vw;
+    font-size: min(3.5vw,7.5vh);
 
   }
 
 }
 
 /* =========================================================
-   LANDSCAPE TABLETS AND SMALLER DESKTOPS
+   TABLETS AND SMALLER DESKTOPS
    ========================================================= */
 
 @media (max-width: 1250px) {
@@ -1570,7 +1873,7 @@ body.night #wash {
 
     --blur: 18px;
 
-    --padding: clamp(12px, 1.4vw, 22px);
+    --padding: clamp(10px,1.5vmin,20px);
 
   }
 
@@ -1582,7 +1885,7 @@ body.night #wash {
 
   .calendar-header h1 {
 
-    font-size: 2.05em;
+    font-size: 2em;
 
   }
 
@@ -1594,7 +1897,7 @@ body.night #wash {
 
   .day-number {
 
-    font-size: 1.9em;
+    font-size: 1.85em;
 
   }
 
@@ -1604,23 +1907,29 @@ body.night #wash {
 
   }
 
+  .event-title {
+
+    font-size: 1em;
+
+  }
+
   .current-temperature {
 
-    font-size: 3em;
+    font-size: 3.1em;
 
   }
 
   .current-icon svg {
 
-    width: 4em;
+    width: 4.7em;
 
-    height: 4em;
+    height: 4.7em;
 
   }
 
   #event-details h2 {
 
-    font-size: 2.2em;
+    font-size: 2.25em;
 
   }
 
@@ -1636,15 +1945,9 @@ body.night #wash {
 
   }
 
-  .current-weather {
+  .city-condition {
 
-    padding: .9em 0;
-
-  }
-
-  .forecast-row {
-
-    padding: .6em 0;
+    font-size: .78em;
 
   }
 
@@ -1659,23 +1962,27 @@ body.night #wash {
 
   :root {
 
-    --gap: clamp(8px, 1vw, 16px);
+    --gap: clamp(7px,1.2vh,14px);
 
-    --padding: clamp(10px, 1.15vw, 20px);
+    --padding: clamp(9px,1.45vh,16px);
 
-    --radius: 16px;
+    --radius: 15px;
 
   }
 
   body {
 
-    font-size: clamp(13px, 1.1vw, 22px);
+    font-size: clamp(
+      12px,
+      min(1.1vw,1.82vh),
+      20px
+    );
 
   }
 
   .calendar-header {
 
-    margin-bottom: .6em;
+    margin-bottom: .5em;
 
   }
 
@@ -1687,21 +1994,19 @@ body.night #wash {
 
   .day {
 
-    padding: .3em .1em;
-
-    margin-bottom: .4em;
+    margin-bottom: .35em;
 
   }
 
   .day-number {
 
-    font-size: 1.8em;
+    font-size: 1.75em;
 
   }
 
   .upcoming {
 
-    padding: 1.4em 1.7em;
+    padding: 1.35em 1.6em;
 
   }
 
@@ -1713,7 +2018,7 @@ body.night #wash {
 
   #event-details h2 {
 
-    font-size: 2.1em;
+    font-size: 2.15em;
 
   }
 
@@ -1731,9 +2036,19 @@ body.night #wash {
 
   }
 
+  .sidebar {
+
+    font-size: clamp(
+      10px,
+      min(1vw,1.65vh),
+      16px
+    );
+
+  }
+
   #time {
 
-    font-size: min(5vw, 9vh);
+    font-size: min(4.8vw,7.3vh);
 
   }
 
@@ -1743,59 +2058,142 @@ body.night #wash {
 
   }
 
-  .current-weather {
+  .clock {
 
-    padding: .7em 0;
-
-    margin-top: .8em;
+    padding-bottom: .55em;
 
   }
 
-  .weather-city {
+  .current-weather {
 
-    margin-bottom: .4em;
+    padding: .55em 0;
 
-    font-size: 1.1em;
+  }
+
+  .weather-heading {
+
+    margin-bottom: .35em;
 
   }
 
   .current-temperature {
 
-    font-size: 2.8em;
+    font-size: 3em;
 
   }
 
   .current-icon svg {
 
-    width: 3.7em;
+    width: 4.5em;
 
-    height: 3.7em;
+    height: 4.5em;
 
   }
 
-  .current-extra {
+  .weather-metrics {
 
-    margin-top: .4em;
+    padding: .55em 0;
+
+  }
+
+  .hourly-section {
+
+    padding: .55em 0;
+
+  }
+
+  .weather-section-title {
+
+    margin-bottom: .4em;
+
+  }
+
+  .hour svg {
+
+    width: 2.4em;
+
+    height: 2.4em;
 
   }
 
   .forecast-row {
 
-    padding: .45em 0;
+    padding: .35em 0;
 
   }
 
   .forecast-icon svg {
 
-    width: 2.7em;
+    width: 3em;
 
-    height: 2.7em;
+    height: 3em;
+
+  }
+
+  #sun-times {
+
+    padding-top: .55em;
 
   }
 
   .world-clocks {
 
-    padding: .8em .4em;
+    padding: .7em .4em;
+
+  }
+
+}
+
+/* =========================================================
+   VERY SHORT LANDSCAPE SCREENS
+   ========================================================= */
+
+@media (max-height: 620px)
+       and (min-aspect-ratio: 6/5) {
+
+  .forecast-precip {
+
+    display: none;
+
+  }
+
+  .hour-precip {
+
+    display: none;
+
+  }
+
+  .city-condition {
+
+    display: none;
+
+  }
+
+  .weather-section-title {
+
+    display: none;
+
+  }
+
+  .current-icon svg {
+
+    width: 3.4em;
+
+    height: 3.4em;
+
+  }
+
+  .current-temperature {
+
+    font-size: 2.5em;
+
+  }
+
+  .forecast-icon svg {
+
+    width: 2.5em;
+
+    height: 2.5em;
 
   }
 
@@ -1806,15 +2204,21 @@ body.night #wash {
    ========================================================= */
 
 @media (max-aspect-ratio: 6/5),
-       (max-width: 850px) {
+       (max-width: 760px) {
 
   :root {
 
-    --gap: clamp(10px, 2vw, 24px);
+    --gap: clamp(10px,2vw,24px);
 
     --radius: 18px;
 
-    --padding: clamp(14px, 2.5vw, 28px);
+    --padding: clamp(14px,2.5vw,28px);
+
+  }
+
+  body {
+
+    font-size: clamp(14px,1.8vw,24px);
 
   }
 
@@ -1824,20 +2228,17 @@ body.night #wash {
 
     flex-direction: column;
 
+    height: auto;
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
   }
 
   .left {
 
-    gap: var(--gap);
-
-  }
-
-  .calendar.empty,
-  .calendar.quiet,
-  .calendar.normal,
-  .calendar.busy {
-
-    min-height: 0;
+    overflow: visible;
 
   }
 
@@ -1846,10 +2247,16 @@ body.night #wash {
     display: grid;
 
     grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 1fr);
+      minmax(0,1fr)
+      minmax(0,1fr);
 
     align-items: center;
+
+    gap: .7em;
+
+    overflow: visible;
+
+    font-size: 1em;
 
   }
 
@@ -1863,20 +2270,23 @@ body.night #wash {
 
     border: none;
 
-    margin: 0;
+  }
+
+  .weather-metrics,
+  .hourly-section,
+  #forecast,
+  #sun-times {
+
+    grid-column: 1 / -1;
 
   }
 
   #forecast {
 
-    grid-column: 1 / -1;
-
     grid-template-columns:
-      repeat(4, minmax(0, 1fr));
+      repeat(4,minmax(0,1fr));
 
     grid-template-rows: auto;
-
-    margin-top: .75em;
 
   }
 
@@ -1904,12 +2314,6 @@ body.night #wash {
 
   }
 
-  .upcoming {
-
-    margin-top: 0;
-
-  }
-
 }
 
 /* =========================================================
@@ -1932,14 +2336,14 @@ body.night #wash {
 
   .calendar-header h1 {
 
-    font-size: 1.55em;
+    font-size: 1.5em;
 
   }
 
   #prev,
   #next {
 
-    font-size: 1.5em;
+    font-size: 1.4em;
 
   }
 
@@ -1949,7 +2353,7 @@ body.night #wash {
 
     flex-direction: column;
 
-    gap: 0;
+    gap: .2em;
 
   }
 
@@ -1958,7 +2362,7 @@ body.night #wash {
     display: grid;
 
     grid-template-columns:
-      5em minmax(0, 1fr);
+      5em minmax(0,1fr);
 
     gap: .45em;
 
@@ -1973,19 +2377,27 @@ body.night #wash {
 
     display: flex;
 
+    flex-direction: column;
+
     align-items: center;
 
     justify-content: center;
 
-    gap: .35em;
+    gap: .15em;
 
     margin: 0;
 
   }
 
+  .day-name {
+
+    font-size: .85em;
+
+  }
+
   .day-number {
 
-    font-size: 1.2em;
+    font-size: 1.3em;
 
   }
 
@@ -2012,7 +2424,7 @@ body.night #wash {
 
   #event-details p {
 
-    font-size: 1.1em;
+    font-size: 1.05em;
 
   }
 
@@ -2034,13 +2446,13 @@ body.night #wash {
 
   #date {
 
-    font-size: .95em;
+    font-size: .9em;
 
   }
 
   .current-row {
 
-    gap: .5em;
+    gap: .4em;
 
   }
 
@@ -2061,13 +2473,15 @@ body.night #wash {
   .current-condition,
   .weather-city {
 
-    font-size: .95em;
+    font-size: .9em;
 
   }
 
-  .current-extra {
+  .weather-heading {
 
-    font-size: .75em;
+    flex-direction: column;
+
+    gap: .3em;
 
   }
 
@@ -2114,7 +2528,7 @@ body.night #wash {
 }
 
 /* =========================================================
-   ACCESSIBILITY
+   REDUCED MOTION
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2137,23 +2551,21 @@ body.night #wash {
 
 <body>
 
-<!-- BACKGROUND PHOTOGRAPHY -->
-
 <div id="bgA" class="bg"></div>
 
 <div id="bgB" class="bg"></div>
 
 <div id="wash"></div>
 
-<!-- MAIN DASHBOARD -->
-
 <main class="dashboard">
+
+  <!-- LEFT COLUMN -->
 
   <div class="left">
 
     <!-- WEEKLY CALENDAR -->
 
-    <section class="panel calendar quiet"
+    <section class="panel calendar"
              id="calendar">
 
       <div class="calendar-header">
@@ -2245,7 +2657,7 @@ body.night #wash {
 
   </div>
 
-  <!-- CLOCK AND WEATHER -->
+  <!-- WEATHER SIDEBAR -->
 
   <aside class="panel sidebar">
 
@@ -2257,20 +2669,93 @@ body.night #wash {
 
     </div>
 
-    <div class="current-weather"
-         id="current-weather">
+    <div class="current-weather">
 
-      <div class="weather-city">
+      <div class="weather-heading">
 
-        South Jordan
+        <div class="weather-city"
+             id="weather-city">
+
+          South Jordan
+
+        </div>
+
+        <div id="aqi" hidden></div>
 
       </div>
 
-      <div>Loading weather...</div>
+      <div id="current-weather">
+
+        Loading weather...
+
+      </div>
 
     </div>
 
+    <div class="weather-metrics">
+
+      <div class="metric">
+
+        <div class="metric-label">
+          Humidity
+        </div>
+
+        <div class="metric-value"
+             id="humidity">
+          --%
+        </div>
+
+      </div>
+
+      <div class="metric">
+
+        <div class="metric-label">
+          Wind
+        </div>
+
+        <div class="metric-value"
+             id="wind">
+          -- mph
+        </div>
+
+      </div>
+
+      <div class="metric">
+
+        <div class="metric-label">
+          Precipitation
+        </div>
+
+        <div class="metric-value"
+             id="precip">
+          --%
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- HOURLY FORECAST -->
+
+    <div class="hourly-section">
+
+      <div class="weather-section-title">
+
+        Hourly Forecast
+
+      </div>
+
+      <div id="hourly"></div>
+
+    </div>
+
+    <!-- DAILY FORECAST -->
+
     <div id="forecast"></div>
+
+    <!-- SUNRISE AND SUNSET -->
+
+    <div id="sun-times"></div>
 
   </aside>
 
@@ -2325,28 +2810,24 @@ const WEATHER_MINUTES = 15;
 
 const CALENDAR_MINUTES = 5;
 
+const AQI_MINUTES = 30;
+
 const CALENDAR_URL =
   "https://script.google.com/macros/s/AKfycbwjfv_MYDgP82QxTajXE2hY4Lz678RwTHnPwDnMwTMG83H6mtZrHBFnbMYGZcKgBV15/exec";
 
 /* =========================================================
-   OPTIONAL LOCATION NICKNAMES
-
-   Add custom venue names here if Google Calendar
-   supplies only the street address.
-
-   Example:
-
-   "123 Main Street": "Basketball Gym"
-
-   Avoid adding private home addresses to a public repo.
+   OPTIONAL VENUE NICKNAMES
    ========================================================= */
 
 const LOCATION_ALIASES = {
 
+  // Example:
+  // "Public recreation center address": "Basketball Gym"
+
 };
 
 /* =========================================================
-   BACKGROUND PHOTOS
+   BACKGROUND PHOTOGRAPHY
    ========================================================= */
 
 const PHOTO_IDS = [
@@ -2374,24 +2855,21 @@ function backgroundResolution() {
   const height = window.innerHeight;
 
   const density = Math.min(
+
     window.devicePixelRatio || 1,
+
     2
+
   );
 
   const target =
-    Math.max(width, height) * density;
+    Math.max(width,height) * density;
 
-  if (target <= 1280) {
-    return 1280;
-  }
+  if (target <= 1280) return 1280;
 
-  if (target <= 1920) {
-    return 1920;
-  }
+  if (target <= 1920) return 1920;
 
-  if (target <= 2560) {
-    return 2560;
-  }
+  if (target <= 2560) return 2560;
 
   return 3840;
 
@@ -2407,18 +2885,27 @@ function nextPhoto() {
   const resolution = backgroundResolution();
 
   const url =
+
     "https://images.unsplash.com/photo-" +
+
     id +
+
     "?auto=format&fit=crop&w=" +
+
     resolution +
+
     "&q=80";
 
   const target = document.getElementById(
+
     frontLayer ? "bgA" : "bgB"
+
   );
 
   const other = document.getElementById(
+
     frontLayer ? "bgB" : "bgA"
+
   );
 
   const image = new Image();
@@ -2438,7 +2925,7 @@ function nextPhoto() {
 
   image.onerror = () => {
 
-    console.warn("Unable to load background photo");
+    console.warn("Background photo unavailable");
 
   };
 
@@ -2447,7 +2934,7 @@ function nextPhoto() {
 }
 
 /* =========================================================
-   GENERAL UTILITIES
+   UTILITIES
    ========================================================= */
 
 const $ = id => document.getElementById(id);
@@ -2456,19 +2943,19 @@ function escapeHTML(value) {
 
   return String(value ?? "")
 
-    .replace(/&/g, "&amp;")
+    .replace(/&/g,"&amp;")
 
-    .replace(/</g, "&lt;")
+    .replace(/</g,"&lt;")
 
-    .replace(/>/g, "&gt;")
+    .replace(/>/g,"&gt;")
 
-    .replace(/"/g, "&quot;")
+    .replace(/"/g,"&quot;")
 
-    .replace(/'/g, "&#039;");
+    .replace(/'/g,"&#039;");
 
 }
 
-function formatTime(date, timezone) {
+function formatTime(date,timezone) {
 
   return date.toLocaleTimeString("en-US", {
 
@@ -2486,11 +2973,11 @@ function formatTime(date, timezone) {
 
 function shortTime(date) {
 
-  return formatTime(date).replace(":00", "");
+  return formatTime(date).replace(":00","");
 
 }
 
-function addDays(date, days) {
+function addDays(date,days) {
 
   return new Date(
 
@@ -2504,7 +2991,7 @@ function addDays(date, days) {
 
 }
 
-function sameDay(a, b) {
+function sameDay(a,b) {
 
   return (
 
@@ -2528,15 +3015,15 @@ function dayName(date) {
 
 }
 
-function eventDayName(date, now) {
+function eventDayName(date,now) {
 
-  if (sameDay(date, now)) {
+  if (sameDay(date,now)) {
 
     return "Today";
 
   }
 
-  if (sameDay(date, addDays(now, 1))) {
+  if (sameDay(date,addDays(now,1))) {
 
     return "Tomorrow";
 
@@ -2600,25 +3087,23 @@ async function fetchJSON(url) {
 
 function venueName(location) {
 
-  if (!location) {
-    return "";
-  }
+  if (!location) return "";
 
   const raw = String(location).trim();
 
-  if (!raw) {
-    return "";
-  }
+  if (!raw) return "";
 
-  // Match user-defined venue nicknames first.
-
-  for (const [address, nickname]
+  for (const [address,nickname]
        of Object.entries(LOCATION_ALIASES)) {
 
     if (
+
       raw.toLowerCase().includes(
+
         address.toLowerCase()
+
       )
+
     ) {
 
       return nickname;
@@ -2626,8 +3111,6 @@ function venueName(location) {
     }
 
   }
-
-  // Do not display web links.
 
   if (/^(https?:\/\/|www\.)/i.test(raw)) {
 
@@ -2637,11 +3120,11 @@ function venueName(location) {
 
   const cleaned = raw
 
-    .replace(/\r/g, "")
+    .replace(/\r/g,"")
 
-    .replace(/\n/g, ",")
+    .replace(/\n/g,",")
 
-    .replace(/\s+/g, " ")
+    .replace(/\s+/g," ")
 
     .trim();
 
@@ -2653,17 +3136,13 @@ function venueName(location) {
 
     .filter(Boolean);
 
-  if (!parts.length) {
-    return "";
-  }
+  if (!parts.length) return "";
 
   function looksLikeAddress(text) {
 
     return (
 
       /^\d+\s+(?:[NSEW]\s+)?\d+/i.test(text) ||
-
-      /^\d+\s+.*\b(street|st|road|rd|avenue|ave|drive|dr|lane|ln|boulevard|blvd|court|ct|way|parkway|pkwy|highway|hwy|circle|cir|place|pl|terrace|trail)\b/i.test(text) ||
 
       /^\d+\s+[A-Za-z]/.test(text) ||
 
@@ -2677,38 +3156,24 @@ function venueName(location) {
 
   let first = parts[0];
 
-  // Hide standalone street addresses.
-
   if (looksLikeAddress(first)) {
 
     return "";
 
   }
 
-  // Remove addresses placed after a dash.
-
   first = first
 
-    .replace(
-      /\s+[-–—]\s+\d+\s+.*$/,
-      ""
-    )
+    .replace(/\s+[-–—]\s+\d+\s+.*$/,"")
+
+    .replace(/\s+\(\d+\s+.*\)$/,"")
 
     .replace(
-      /\s+\(\d+\s+.*\)$/,
+      /\s+\d{2,}\s+(?:(?:N|S|E|W)\s+)?(?:\d+\s+[NSEW]\b|.*\b(?:street|st|road|rd|ave|avenue|drive|dr|lane|ln|blvd|boulevard|pkwy|parkway|way|highway|hwy)\b).*$/i,
       ""
     )
 
     .trim();
-
-  // Strip inline street addresses.
-
-  first = first.replace(
-    /\s+\d{2,}\s+(?:(?:N|S|E|W)\s+)?(?:\d+\s+[NSEW]\b|.*\b(?:street|st|road|rd|ave|avenue|drive|dr|lane|ln|blvd|boulevard|pkwy|parkway|way|highway|hwy)\b).*$/i,
-    ""
-  ).trim();
-
-  // Preserve useful court or room identifiers.
 
   if (
 
@@ -2734,21 +3199,19 @@ function locationIcon() {
 
   return `
 
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true">
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
 
       <path d="
         M20 10
         C20 16 12 22 12 22
         C12 22 4 16 4 10
-        A8 8 0 1 1 20 10
-        Z
+        A8 8 0 1 1 20 10 Z
       "/>
 
       <circle cx="12" cy="10" r="2.5"/>
@@ -2799,7 +3262,7 @@ function eventColor(event) {
 }
 
 /* =========================================================
-   GOOGLE CALENDAR DATA
+   APPLICATION STATE
    ========================================================= */
 
 let events = [];
@@ -2814,7 +3277,17 @@ let currentWeather = null;
 
 let dailyWeather = null;
 
+let hourlyWeather = null;
+
 let weatherFailed = false;
+
+let previousTheme = "";
+
+let previousNightState = null;
+
+/* =========================================================
+   GOOGLE CALENDAR
+   ========================================================= */
 
 async function loadCalendar() {
 
@@ -2854,11 +3327,7 @@ async function loadCalendar() {
 
     )
 
-    .sort((a, b) =>
-
-      a.start - b.start
-
-    );
+    .sort((a,b) => a.start - b.start);
 
     lastCalendarSync = new Date();
 
@@ -2866,10 +3335,7 @@ async function loadCalendar() {
 
   } catch (error) {
 
-    console.warn(
-      "Calendar update failed",
-      error
-    );
+    console.warn("Calendar update failed",error);
 
     calendarFailed = true;
 
@@ -2881,33 +3347,21 @@ async function loadCalendar() {
 
 }
 
-/* =========================================================
-   EVENT TIME FORMATTING
-   ========================================================= */
-
 function eventTimeRange(event) {
 
-  if (event.allDay) {
-
-    return "All day";
-
-  }
+  if (event.allDay) return "All day";
 
   const start = shortTime(event.start);
 
   const end = shortTime(event.end);
 
-  if (!sameDay(event.start, event.end)) {
+  if (!sameDay(event.start,event.end)) {
 
     return (
 
-      start +
+      start + " – " +
 
-      " – " +
-
-      dayName(event.end) +
-
-      " " +
+      dayName(event.end) + " " +
 
       end
 
@@ -2920,14 +3374,14 @@ function eventTimeRange(event) {
 }
 
 /* =========================================================
-   WEEKLY CALENDAR RENDERER
+   CALENDAR RENDERER
    ========================================================= */
 
 function drawCalendar() {
 
   const now = new Date();
 
-  const today = addDays(now, 0);
+  const today = addDays(now,0);
 
   const mondayOffset =
     (today.getDay() + 6) % 7;
@@ -2940,9 +3394,10 @@ function drawCalendar() {
 
   );
 
-  const weekEnd = addDays(weekStart, 7);
+  const weekEnd = addDays(weekStart,7);
 
   $("month").textContent =
+
     weekStart.toLocaleDateString("en-US", {
 
       month: "long",
@@ -2953,15 +3408,17 @@ function drawCalendar() {
 
   let html = "";
 
-  let totalEvents = 0;
+  let eventCount = 0;
 
   let busiestDay = 0;
 
   for (let i = 0; i < 7; i++) {
 
-    const day = addDays(weekStart, i);
+    const day = addDays(weekStart,i);
 
-    const nextDay = addDays(day, 1);
+    const nextDay = addDays(day,1);
+
+    const isToday = sameDay(day,today);
 
     const todaysEvents = events.filter(event =>
 
@@ -2971,7 +3428,7 @@ function drawCalendar() {
 
     );
 
-    totalEvents += todaysEvents.length;
+    eventCount += todaysEvents.length;
 
     busiestDay = Math.max(
 
@@ -2981,21 +3438,7 @@ function drawCalendar() {
 
     );
 
-    let dayClass = "day";
-
-    if (sameDay(day, today)) {
-
-      dayClass += " today";
-
-    }
-
-    if (i >= 5) {
-
-      dayClass += " weekend";
-
-    }
-
-    const dateNumber =
+    const monthMarker =
 
       day.getDate() === 1
 
@@ -3003,27 +3446,39 @@ function drawCalendar() {
 
             month: "short"
 
-          }) + " 1"
+          })
 
-        : day.getDate();
+        : "";
 
     html += `
 
-      <div class="column">
+      <div class="column ${isToday ? "today" : ""}">
 
-        <div class="${dayClass}">
+        <div class="day">
 
           <span class="day-name">
 
-            ${dayName(day)}
+            ${isToday ? "TODAY" : dayName(day)}
 
           </span>
 
           <span class="day-number">
 
-            ${dateNumber}
+            ${day.getDate()}
 
           </span>
+
+          ${
+
+            monthMarker
+
+              ? `<span class="month-marker">
+                   ${monthMarker}
+                 </span>`
+
+              : ""
+
+          }
 
         </div>
 
@@ -3075,15 +3530,9 @@ function drawCalendar() {
 
             event.location
 
-              ? `
-
-                <div class="event-location">
-
-                  ${escapeHTML(event.location)}
-
-                </div>
-
-              `
+              ? `<div class="event-location">
+                   ${escapeHTML(event.location)}
+                 </div>`
 
               : ""
 
@@ -3101,51 +3550,23 @@ function drawCalendar() {
 
   $("week").innerHTML = html;
 
-  /* Dynamic calendar sizing */
-
   const calendar = $("calendar");
 
-  calendar.classList.remove(
+  calendar.classList.toggle(
 
     "empty",
 
-    "quiet",
-
-    "normal",
-
-    "busy"
+    eventCount === 0
 
   );
 
-  if (totalEvents === 0) {
+  calendar.classList.toggle(
 
-    calendar.classList.add("empty");
+    "busy",
 
-  } else if (
+    eventCount > 10 || busiestDay >= 4
 
-    totalEvents <= 3 &&
-
-    busiestDay <= 2
-
-  ) {
-
-    calendar.classList.add("quiet");
-
-  } else if (
-
-    totalEvents <= 10 &&
-
-    busiestDay <= 3
-
-  ) {
-
-    calendar.classList.add("normal");
-
-  } else {
-
-    calendar.classList.add("busy");
-
-  }
+  );
 
   const status = $("calendar-status");
 
@@ -3186,7 +3607,7 @@ function drawCalendar() {
       status.textContent =
         "Some dates are outside the calendar retrieval window.";
 
-    } else if (totalEvents === 0) {
+    } else if (eventCount === 0) {
 
       status.textContent =
         "No events this week";
@@ -3205,7 +3626,7 @@ function drawCalendar() {
    CALENDAR NAVIGATION
    ========================================================= */
 
-$("prev").addEventListener("click", () => {
+$("prev").addEventListener("click",() => {
 
   weekOffset--;
 
@@ -3213,7 +3634,7 @@ $("prev").addEventListener("click", () => {
 
 });
 
-$("next").addEventListener("click", () => {
+$("next").addEventListener("click",() => {
 
   weekOffset++;
 
@@ -3221,7 +3642,7 @@ $("next").addEventListener("click", () => {
 
 });
 
-$("now").addEventListener("click", () => {
+$("now").addEventListener("click",() => {
 
   weekOffset = 0;
 
@@ -3230,7 +3651,7 @@ $("now").addEventListener("click", () => {
 });
 
 /* =========================================================
-   COUNTDOWN FORMATTING
+   COUNTDOWN
    ========================================================= */
 
 function timeRemaining(milliseconds) {
@@ -3248,7 +3669,9 @@ function timeRemaining(milliseconds) {
   );
 
   const hours = Math.floor(
+
     (totalMinutes % 1440) / 60
+
   );
 
   const minutes = totalMinutes % 60;
@@ -3360,7 +3783,7 @@ function updateUpcoming() {
 
       event.start,
 
-      addDays(now, 1)
+      addDays(now,1)
 
     );
 
@@ -3394,17 +3817,13 @@ function updateUpcoming() {
 
     const dayText =
 
-      isLive || (
+      isLive ||
 
-        now.getHours() >= 20 &&
-
-        isTomorrow
-
-      )
+      (now.getHours() >= 20 && isTomorrow)
 
         ? ""
 
-        : eventDayName(event.start, now) +
+        : eventDayName(event.start,now) +
           " · ";
 
     details.innerHTML = `
@@ -3465,19 +3884,11 @@ function updateUpcoming() {
 
       countdown.className = "live";
 
-    } else if (
-
-      remaining <= 15 * 60000
-
-    ) {
+    } else if (remaining <= 15 * 60000) {
 
       countdown.className = "urgent";
 
-    } else if (
-
-      remaining <= 60 * 60000
-
-    ) {
+    } else if (remaining <= 60 * 60000) {
 
       countdown.className = "soon";
 
@@ -3485,9 +3896,9 @@ function updateUpcoming() {
 
   }
 
-  const today = addDays(now, 0);
+  const today = addDays(now,0);
 
-  const tomorrow = addDays(now, 1);
+  const tomorrow = addDays(now,1);
 
   const allDayEvents = events.filter(event =>
 
@@ -3525,7 +3936,7 @@ function updateUpcoming() {
 
       "Tomorrow · " +
 
-      weatherSummary(dailyWeather, 1);
+      weatherSummary(dailyWeather,1);
 
   } else if (upcoming.length > 1) {
 
@@ -3535,7 +3946,7 @@ function updateUpcoming() {
 
       "Then · " +
 
-      eventDayName(next.start, now) +
+      eventDayName(next.start,now) +
 
       " · " +
 
@@ -3551,7 +3962,7 @@ function updateUpcoming() {
 
       "Today · " +
 
-      weatherSummary(dailyWeather, 0);
+      weatherSummary(dailyWeather,0);
 
   }
 
@@ -3636,21 +4047,28 @@ function conditionName(code) {
 
 }
 
-function weatherSummary(daily, index) {
+function weatherSummary(daily,index) {
 
   const high = Math.round(
+
     daily.temperature_2m_max[index]
+
   );
 
   const low = Math.round(
+
     daily.temperature_2m_min[index]
+
   );
 
   const condition = conditionName(
+
     daily.weather_code[index]
+
   );
 
   const precip =
+
     daily.precipitation_probability_max[index];
 
   return (
@@ -3674,7 +4092,7 @@ function weatherSummary(daily, index) {
 }
 
 /* =========================================================
-   ANIMATED WEATHER ICONS
+   ANIMATED WEATHER ICON GENERATOR
    ========================================================= */
 
 function weatherIcon(
@@ -3780,7 +4198,7 @@ function weatherIcon(
 
         15 +
 
-        i * (36 / Math.max(1, amount - 1));
+        i * (36 / Math.max(1,amount - 1));
 
       drops += `
 
@@ -3813,7 +4231,7 @@ function weatherIcon(
 
         13 +
 
-        i * (38 / Math.max(1, amount - 1));
+        i * (38 / Math.max(1,amount - 1));
 
       flakes += `
 
@@ -3845,17 +4263,11 @@ function weatherIcon(
 
   }
 
-  // Clear skies
-
   if (code === 0) {
 
     svg = night ? moon : sun;
 
-  }
-
-  // Mostly clear and partly cloudy
-
-  else if (code === 1 || code === 2) {
+  } else if (code === 1 || code === 2) {
 
     svg = `
 
@@ -3873,11 +4285,7 @@ function weatherIcon(
 
     `;
 
-  }
-
-  // Overcast
-
-  else if (code === 3) {
+  } else if (code === 3) {
 
     svg = `
 
@@ -3905,44 +4313,28 @@ function weatherIcon(
 
     `;
 
-  }
-
-  // Fog
-
-  else if (code === 45 || code === 48) {
+  } else if (code === 45 || code === 48) {
 
     svg = `
 
-      <path
-        class="wx-fog"
-        d="M10 19 H49"
-      />
+      <path class="wx-fog"
+            d="M10 19 H49"/>
 
-      <path
-        class="wx-fog"
-        style="animation-delay:-1.5s"
-        d="M16 28 H55"
-      />
+      <path class="wx-fog"
+            style="animation-delay:-1.5s"
+            d="M16 28 H55"/>
 
-      <path
-        class="wx-fog"
-        style="animation-delay:-3s"
-        d="M8 37 H47"
-      />
+      <path class="wx-fog"
+            style="animation-delay:-3s"
+            d="M8 37 H47"/>
 
-      <path
-        class="wx-fog"
-        style="animation-delay:-2s"
-        d="M17 46 H53"
-      />
+      <path class="wx-fog"
+            style="animation-delay:-2s"
+            d="M17 46 H53"/>
 
     `;
 
-  }
-
-  // Snow
-
-  else if (
+  } else if (
 
     (code >= 71 && code <= 77) ||
 
@@ -3958,11 +4350,7 @@ function weatherIcon(
 
     );
 
-  }
-
-  // Thunderstorms
-
-  else if (code >= 95) {
+  } else if (code >= 95) {
 
     svg = cloud + `
 
@@ -3979,15 +4367,11 @@ function weatherIcon(
 
     `;
 
-  }
-
-  // Rain and drizzle
-
-  else if (code >= 51 && code <= 82) {
+  } else if (code >= 51 && code <= 82) {
 
     const heavy =
 
-      [55, 65, 67, 82].includes(code);
+      [55,65,67,82].includes(code);
 
     svg = cloud + rain(
 
@@ -3995,15 +4379,11 @@ function weatherIcon(
 
     );
 
-  }
-
-  else {
+  } else {
 
     svg = cloud;
 
   }
-
-  // Animated wind gusts
 
   if (gust >= WINDY_MPH) {
 
@@ -4011,22 +4391,16 @@ function weatherIcon(
 
       <g stroke-width="2.2">
 
-        <path
-          class="wx-wind"
-          d="M7 49 H27 Q34 49 31 44"
-        />
+        <path class="wx-wind"
+              d="M7 49 H27 Q34 49 31 44"/>
 
-        <path
-          class="wx-wind"
-          style="animation-delay:-1s"
-          d="M16 55 H43"
-        />
+        <path class="wx-wind"
+              style="animation-delay:-1s"
+              d="M16 55 H43"/>
 
-        <path
-          class="wx-wind"
-          style="animation-delay:-2s"
-          d="M10 60 H30"
-        />
+        <path class="wx-wind"
+              style="animation-delay:-2s"
+              d="M10 60 H30"/>
 
       </g>
 
@@ -4063,9 +4437,10 @@ function initializeCities() {
 
   $("cities").innerHTML = CITIES.map(
 
-    (city, index) => `
+    (city,index) => `
 
-      <div class="city" id="city-${index}">
+      <div class="city"
+           id="city-${index}">
 
         <span class="city-name">
 
@@ -4096,12 +4471,8 @@ function initializeCities() {
 }
 
 /* =========================================================
-   AUTOMATIC DAY AND NIGHT THEMES
+   AUTOMATIC THEMES
    ========================================================= */
-
-let previousTheme = "";
-
-let previousNightState = null;
 
 function updateTheme() {
 
@@ -4115,7 +4486,7 @@ function updateTheme() {
 
     now.getDate(),
 
-    7, 0
+    7,0
 
   );
 
@@ -4127,7 +4498,7 @@ function updateTheme() {
 
     now.getDate(),
 
-    18, 0
+    18,0
 
   );
 
@@ -4231,13 +4602,7 @@ function updateTheme() {
 
 function renderCurrentWeather() {
 
-  if (!currentWeather) {
-
-    return;
-
-  }
-
-  const city = CITIES[FORECAST_CITY];
+  if (!currentWeather) return;
 
   const weather = currentWeather;
 
@@ -4259,9 +4624,13 @@ function renderCurrentWeather() {
 
   );
 
-  const gust =
+  const gust = weather.wind_gusts_10m || 0;
 
-    weather.wind_gusts_10m || 0;
+  const humidity = Math.round(
+
+    weather.relative_humidity_2m
+
+  );
 
   const condition = conditionName(
 
@@ -4269,13 +4638,10 @@ function renderCurrentWeather() {
 
   );
 
+  $("weather-city").textContent =
+    CITIES[FORECAST_CITY].name;
+
   $("current-weather").innerHTML = `
-
-    <div class="weather-city">
-
-      ${escapeHTML(city.name)}
-
-    </div>
 
     <div class="current-row">
 
@@ -4311,15 +4677,132 @@ function renderCurrentWeather() {
 
     </div>
 
-    <div class="current-extra">
+    <div class="feels-like">
 
-      Feels like ${feelsLike}° · Wind ${wind} mph
+      Feels like ${feelsLike}°F
 
       ${weatherFailed ? " · Offline" : ""}
 
     </div>
 
   `;
+
+  $("humidity").textContent = humidity + "%";
+
+  $("wind").textContent = wind + " mph";
+
+}
+
+/* =========================================================
+   HOURLY FORECAST
+   ========================================================= */
+
+function renderHourly() {
+
+  if (!hourlyWeather || !currentWeather) {
+
+    return;
+
+  }
+
+  const hourly = hourlyWeather;
+
+  const currentHour =
+
+    currentWeather.time.slice(0,13) + ":00";
+
+  let startingIndex =
+    hourly.time.indexOf(currentHour);
+
+  if (startingIndex < 0) {
+
+    startingIndex = 0;
+
+  }
+
+  const offsets = [0,3,6,9,12];
+
+  let html = "";
+
+  offsets.forEach((offset,index) => {
+
+    const i = startingIndex + offset;
+
+    if (i >= hourly.time.length) return;
+
+    const date = new Date(hourly.time[i]);
+
+    const label = index === 0
+
+      ? "Now"
+
+      : date.toLocaleTimeString("en-US", {
+
+          hour: "numeric",
+
+          hour12: true
+
+        });
+
+    const temperature = Math.round(
+
+      index === 0
+
+        ? currentWeather.temperature_2m
+
+        : hourly.temperature_2m[i]
+
+    );
+
+    const precip =
+
+      hourly.precipitation_probability[i];
+
+    const code = hourly.weather_code[i];
+
+    const night = hourly.is_day[i] === 0;
+
+    const gust = hourly.wind_gusts_10m[i] || 0;
+
+    html += `
+
+      <div class="hour">
+
+        <div class="hour-time">
+
+          ${label}
+
+        </div>
+
+        ${weatherIcon(code,night,gust)}
+
+        <div class="hour-temp">
+
+          ${temperature}°
+
+        </div>
+
+        <div class="hour-precip">
+
+          ${precip ?? "–"}%
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+  $("hourly").innerHTML = html;
+
+  const currentPrecip =
+
+    hourly.precipitation_probability[startingIndex];
+
+  $("precip").textContent =
+
+    (currentPrecip ?? "–") + "%";
 
 }
 
@@ -4329,11 +4812,7 @@ function renderCurrentWeather() {
 
 function renderForecast() {
 
-  if (!dailyWeather) {
-
-    return;
-
-  }
+  if (!dailyWeather) return;
 
   const daily = dailyWeather;
 
@@ -4380,15 +4859,13 @@ function renderForecast() {
 
     );
 
-    const windy = gust >= WINDY_MPH;
-
     html += `
 
       <div class="forecast-row">
 
         <div class="forecast-icon">
 
-          ${weatherIcon(code, false, gust)}
+          ${weatherIcon(code,false,gust)}
 
         </div>
 
@@ -4396,11 +4873,10 @@ function renderForecast() {
 
           <div class="forecast-day">
 
-            ${date.toLocaleDateString("en-US", {
-
-              weekday: "short"
-
-            })}
+            ${date.toLocaleDateString(
+              "en-US",
+              {weekday:"short"}
+            )}
 
           </div>
 
@@ -4408,7 +4884,7 @@ function renderForecast() {
 
             ${conditionName(code)}
 
-            ${windy ? " · Windy" : ""}
+            ${gust >= WINDY_MPH ? " · Windy" : ""}
 
           </div>
 
@@ -4447,6 +4923,222 @@ function renderForecast() {
 }
 
 /* =========================================================
+   SUNRISE AND SUNSET
+   ========================================================= */
+
+function sunIcon(rising) {
+
+  const arrow = rising
+
+    ? "M12 2 V8 M9 5 L12 2 L15 5"
+
+    : "M12 2 V8 M9 5 L12 8 L15 5";
+
+  return `
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+      <path d="${arrow}"/>
+
+      <path d="M5 17 A7 7 0 0 1 19 17"/>
+
+      <path d="M2 17 H22"/>
+
+      <path d="M5 21 H19"/>
+
+      <path d="M3 10 L5 12"/>
+
+      <path d="M21 10 L19 12"/>
+
+    </svg>
+
+  `;
+
+}
+
+function renderSunTimes() {
+
+  if (!dailyWeather) return;
+
+  const sunrise = new Date(
+
+    dailyWeather.sunrise[0]
+
+  );
+
+  const sunset = new Date(
+
+    dailyWeather.sunset[0]
+
+  );
+
+  $("sun-times").innerHTML = `
+
+    <div class="sun-time">
+
+      ${sunIcon(true)}
+
+      <div>
+
+        <div class="sun-label">
+
+          Sunrise
+
+        </div>
+
+        <div class="sun-value">
+
+          ${formatTime(sunrise)}
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="sun-time">
+
+      ${sunIcon(false)}
+
+      <div>
+
+        <div class="sun-label">
+
+          Sunset
+
+        </div>
+
+        <div class="sun-value">
+
+          ${formatTime(sunset)}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+/* =========================================================
+   AIR QUALITY
+   ========================================================= */
+
+async function loadAirQuality() {
+
+  const city = CITIES[FORECAST_CITY];
+
+  try {
+
+    const params = new URLSearchParams({
+
+      latitude: city.lat,
+
+      longitude: city.lon,
+
+      current: "us_aqi",
+
+      timezone: city.tz
+
+    });
+
+    const url =
+
+      "https://air-quality-api.open-meteo.com/v1/air-quality?" +
+
+      params.toString();
+
+    const data = await fetchJSON(url);
+
+    if (
+
+      !data.current ||
+
+      data.current.us_aqi == null
+
+    ) {
+
+      throw new Error("No AQI available");
+
+    }
+
+    const value = Math.round(
+
+      data.current.us_aqi
+
+    );
+
+    let color = "#55df8a";
+
+    let description = "Good";
+
+    if (value > 300) {
+
+      color = "#b65b78";
+
+      description = "Hazardous";
+
+    } else if (value > 200) {
+
+      color = "#c893ff";
+
+      description = "Very unhealthy";
+
+    } else if (value > 150) {
+
+      color = "#ff6868";
+
+      description = "Unhealthy";
+
+    } else if (value > 100) {
+
+      color = "#ffab52";
+
+      description = "Sensitive groups";
+
+    } else if (value > 50) {
+
+      color = "#ffdc54";
+
+      description = "Moderate";
+
+    }
+
+    const aqi = $("aqi");
+
+    aqi.hidden = false;
+
+    aqi.title = description;
+
+    aqi.innerHTML = `
+
+      <span class="aqi-dot"
+            style="--aqi-color:${color}">
+      </span>
+
+      AQI ${value}
+
+    `;
+
+  } catch (error) {
+
+    console.warn("AQI unavailable",error);
+
+    $("aqi").hidden = true;
+
+  }
+
+}
+
+/* =========================================================
    OPEN-METEO WEATHER DATA
    ========================================================= */
 
@@ -4454,7 +5146,7 @@ async function loadWeather() {
 
   await Promise.all(
 
-    CITIES.map(async (city, index) => {
+    CITIES.map(async (city,index) => {
 
       const home = index === FORECAST_CITY;
 
@@ -4473,6 +5165,8 @@ async function loadWeather() {
             "temperature_2m",
 
             "apparent_temperature",
+
+            "relative_humidity_2m",
 
             "weather_code",
 
@@ -4496,7 +5190,7 @@ async function loadWeather() {
 
         if (home) {
 
-          params.set("daily", [
+          params.set("daily",[
 
             "weather_code",
 
@@ -4514,6 +5208,20 @@ async function loadWeather() {
 
           ].join(","));
 
+          params.set("hourly",[
+
+            "temperature_2m",
+
+            "precipitation_probability",
+
+            "weather_code",
+
+            "wind_gusts_10m",
+
+            "is_day"
+
+          ].join(","));
+
         }
 
         const url =
@@ -4526,9 +5234,7 @@ async function loadWeather() {
 
         if (!data.current) {
 
-          throw new Error(
-            "Missing weather data"
-          );
+          throw new Error("Missing weather data");
 
         }
 
@@ -4552,11 +5258,21 @@ async function loadWeather() {
             data.current.weather_code
           );
 
-        if (home && data.daily) {
+        if (
+
+          home &&
+
+          data.daily &&
+
+          data.hourly
+
+        ) {
 
           currentWeather = data.current;
 
           dailyWeather = data.daily;
+
+          hourlyWeather = data.hourly;
 
           weatherFailed = false;
 
@@ -4564,9 +5280,15 @@ async function loadWeather() {
 
           renderCurrentWeather();
 
+          renderHourly();
+
           renderForecast();
 
+          renderSunTimes();
+
           updateUpcoming();
+
+          requestAnimationFrame(fitSidebar);
 
         }
 
@@ -4598,21 +5320,9 @@ async function loadWeather() {
 
           } else {
 
-            $("current-weather").innerHTML = `
+            $("current-weather").textContent =
 
-              <div class="weather-city">
-
-                ${escapeHTML(city.name)}
-
-              </div>
-
-              <div>
-
-                Weather unavailable
-
-              </div>
-
-            `;
+              "Weather temporarily unavailable";
 
           }
 
@@ -4648,7 +5358,7 @@ function updateClocks() {
 
     });
 
-  CITIES.forEach((city, index) => {
+  CITIES.forEach((city,index) => {
 
     const element = $("city-" + index);
 
@@ -4658,9 +5368,98 @@ function updateClocks() {
 
     ).textContent =
 
-      formatTime(now, city.tz);
+      formatTime(now,city.tz);
 
   });
+
+}
+
+/* =========================================================
+   RESPONSIVE SIDEBAR FITTING
+
+   Adjusts weather typography when available vertical
+   space is insufficient.
+   ========================================================= */
+
+function fitSidebar() {
+
+  const sidebar =
+    document.querySelector(".sidebar");
+
+  sidebar.style.removeProperty("font-size");
+
+  const stacked = window.matchMedia(
+
+    "(max-aspect-ratio: 6/5), (max-width: 760px)"
+
+  ).matches;
+
+  if (stacked) return;
+
+  let size = parseFloat(
+
+    getComputedStyle(sidebar).fontSize
+
+  );
+
+  let attempts = 0;
+
+  while (
+
+    sidebar.scrollHeight >
+      sidebar.clientHeight + 2 &&
+
+    size > 10 &&
+
+    attempts < 20
+
+  ) {
+
+    size = Math.max(10,size - .5);
+
+    sidebar.style.fontSize = size + "px";
+
+    attempts++;
+
+  }
+
+}
+
+let resizeTimer;
+
+window.addEventListener("resize",() => {
+
+  clearTimeout(resizeTimer);
+
+  resizeTimer = setTimeout(() => {
+
+    fitSidebar();
+
+  },150);
+
+});
+
+if (window.visualViewport) {
+
+  window.visualViewport.addEventListener(
+
+    "resize",
+
+    () => {
+
+      clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(
+
+        fitSidebar,
+
+        150
+
+      );
+
+    }
+
+  );
 
 }
 
@@ -4693,6 +5492,8 @@ function updateDashboard() {
 
     loadWeather();
 
+    loadAirQuality();
+
   }
 
 }
@@ -4717,7 +5518,11 @@ loadCalendar();
 
 loadWeather();
 
-/* Update clocks and countdowns */
+loadAirQuality();
+
+requestAnimationFrame(fitSidebar);
+
+/* Update live clocks and countdowns */
 
 setInterval(
 
@@ -4727,7 +5532,7 @@ setInterval(
 
 );
 
-/* Refresh calendar appearance */
+/* Refresh completed event appearance */
 
 setInterval(
 
@@ -4767,7 +5572,17 @@ setInterval(
 
 );
 
-/* Refresh when the display wakes */
+/* Refresh air quality */
+
+setInterval(
+
+  loadAirQuality,
+
+  AQI_MINUTES * 60 * 1000
+
+);
+
+/* Refresh when display wakes */
 
 document.addEventListener(
 
@@ -4783,24 +5598,29 @@ document.addEventListener(
 
       loadWeather();
 
+      loadAirQuality();
+
+      requestAnimationFrame(fitSidebar);
+
     }
 
   }
 
 );
 
-/* Recover automatically after losing internet */
+/* Recover after losing internet */
 
-window.addEventListener("online", () => {
+window.addEventListener("online",() => {
 
   loadCalendar();
 
   loadWeather();
+
+  loadAirQuality();
 
 });
 
 </script>
 
 </body>
-
 </html>
