@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#152337">
 
 <title>Family Dashboard</title>
 
 <style>
 
 /* =========================================================
-   GLOBAL SETTINGS
+   FAMILY DASHBOARD
+   VERSION 2.2
+   RESPONSIVE FROSTED GLASS
    ========================================================= */
 
 * {
@@ -17,52 +25,118 @@
 }
 
 :root {
-  --gap: 1.3vw;
-  --radius: 1.3vw;
-  --glass: rgba(18, 32, 53, .62);
-  --paper: rgba(250, 249, 245, .83);
-  --ink: #172337;
-  --border: rgba(255,255,255,.32);
-  --accent: #4285f4;
+
+  --gap: clamp(10px, 1.15vw, 32px);
+
+  --radius: clamp(16px, 1.45vw, 38px);
+
+  --padding: clamp(14px, 1.5vw, 40px);
+
+  --blur: 22px;
+
+  --saturation: 140%;
+
+  --glass-dark: rgba(13, 29, 51, .30);
+
+  --glass-light: rgba(248, 248, 245, .40);
+
+  --glass-border: rgba(255, 255, 255, .42);
+
+  --glass-highlight: rgba(255, 255, 255, .20);
+
+  --glass-shadow: rgba(0, 12, 36, .14);
+
+  --event-background: rgba(255, 255, 255, .56);
+
+  --calendar-text: #122238;
+
+  --calendar-muted: #293b51;
+
+  --white: #ffffff;
+
+  --separator: rgba(255, 255, 255, .29);
+
+  --blue: #4285f4;
+
 }
 
-html, body {
+html,
+body {
   margin: 0;
   min-height: 100%;
 }
 
 body {
-  background: #263c54;
-  color: white;
-  font-family: -apple-system, BlinkMacSystemFont,
-               "Segoe UI", Arial, sans-serif;
-  font-size: clamp(15px, 1.18vw, 36px);
+
+  background: #243950;
+
+  color: var(--white);
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+
+  font-size: clamp(14px, 1.17vw, 42px);
+
   line-height: 1.3;
+
+  -webkit-font-smoothing: antialiased;
+
+  overflow-x: hidden;
+
 }
 
-button {
-  font: inherit;
-  color: inherit;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: .25em .5em;
-  border-radius: .45em;
-}
-
-button:hover,
-button:focus {
-  background: rgba(100,140,200,.2);
-}
-
-h1, h2, h3, p {
+h1,
+h2,
+h3,
+p {
   margin: 0;
 }
 
-h1, h2, h3 {
-  font-family: Georgia, "Times New Roman", serif;
+h1,
+h2,
+h3 {
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
   font-weight: 600;
+
   letter-spacing: -.035em;
+
+}
+
+button {
+
+  font: inherit;
+
+  color: inherit;
+
+  background: transparent;
+
+  border: none;
+
+  border-radius: .5em;
+
+  cursor: pointer;
+
+  padding: .3em .5em;
+
+  transition: background .25s ease;
+
+}
+
+button:hover,
+button:focus-visible {
+
+  background: rgba(135, 170, 220, .25);
+
 }
 
 [hidden] {
@@ -74,16 +148,25 @@ h1, h2, h3 {
    ========================================================= */
 
 .bg {
+
   position: fixed;
+
   inset: 0;
+
   z-index: -3;
+
   background-size: cover;
-  background-position: center;
+
   background-repeat: no-repeat;
+
+  background-position: center;
+
   opacity: 0;
+
   transition:
     opacity 4s ease,
     filter 12s ease;
+
 }
 
 .bg.show {
@@ -91,459 +174,994 @@ h1, h2, h3 {
 }
 
 #wash {
+
   position: fixed;
+
   inset: 0;
+
   z-index: -2;
+
   pointer-events: none;
-  background: linear-gradient(
-    150deg,
-    rgba(12,30,52,.08),
-    rgba(12,30,52,.2),
-    rgba(12,30,52,.42)
-  );
+
+  background:
+    linear-gradient(
+      150deg,
+      rgba(10, 25, 43, .04),
+      rgba(10, 25, 43, .12),
+      rgba(10, 25, 43, .29)
+    );
+
   transition: background-color 15s ease;
+
 }
+
+/* =========================================================
+   MORNING
+   ========================================================= */
 
 body.morning #wash {
-  background-color: rgba(255,157,97,.13);
+
+  background-color: rgba(255, 160, 92, .12);
+
 }
+
+body.morning .bg {
+
+  filter:
+    brightness(1.03)
+    saturate(1.08);
+
+}
+
+/* =========================================================
+   DAYTIME
+   ========================================================= */
+
+body.day .bg {
+
+  filter:
+    brightness(1)
+    saturate(1.04);
+
+}
+
+/* =========================================================
+   EVENING
+   ========================================================= */
 
 body.evening #wash {
-  background-color: rgba(255,127,65,.16);
+
+  background-color: rgba(255, 119, 60, .16);
+
 }
 
+body.evening .bg {
+
+  filter:
+    brightness(.88)
+    saturate(1.12);
+
+}
+
+/* =========================================================
+   NIGHTTIME
+   ========================================================= */
+
 body.night {
-  --paper: rgba(13,29,57,.78);
-  --ink: #f5f8ff;
-  --glass: rgba(9,23,49,.73);
-  --border: rgba(180,207,255,.23);
+
+  --glass-dark: rgba(6, 20, 45, .32);
+
+  --glass-light: rgba(12, 29, 59, .35);
+
+  --glass-border: rgba(193, 220, 255, .29);
+
+  --glass-highlight: rgba(180, 215, 255, .11);
+
+  --event-background: rgba(111, 158, 232, .20);
+
+  --calendar-text: #f4f8ff;
+
+  --calendar-muted: #dce8fc;
+
 }
 
 body.night .bg {
-  filter: brightness(.48) saturate(.75);
+
+  filter:
+    brightness(.48)
+    saturate(.85);
+
 }
 
 body.night #wash {
-  background-color: rgba(3,15,45,.42);
+
+  background-color: rgba(4, 18, 51, .36);
+
 }
 
 /* =========================================================
-   DASHBOARD LAYOUT
+   RESPONSIVE DASHBOARD GRID
    ========================================================= */
 
 .dashboard {
+
   display: grid;
-  grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
+
+  grid-template-columns:
+    minmax(0, 2.15fr)
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    minmax(0, 1fr)
+    auto;
+
+  grid-template-areas:
+    "left sidebar"
+    "footer footer";
+
   gap: var(--gap);
+
   padding: var(--gap);
+
+  padding-top:
+    max(var(--gap), env(safe-area-inset-top));
+
+  padding-bottom:
+    max(var(--gap), env(safe-area-inset-bottom));
+
   min-height: 100vh;
+
   min-height: 100dvh;
+
 }
 
 .left {
+
+  grid-area: left;
+
   display: flex;
+
   flex-direction: column;
+
   gap: var(--gap);
+
   min-width: 0;
+
 }
 
-.panel {
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.55vw;
+.sidebar {
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  grid-area: sidebar;
 
-  box-shadow: 0 6px 30px rgba(0,0,0,.08);
+  min-width: 0;
 
-  transition:
-    background 8s ease,
-    color 8s ease,
-    border-color 8s ease;
+}
+
+.world-clocks {
+
+  grid-area: footer;
+
 }
 
 /* =========================================================
-   WEEKLY CALENDAR
+   FROSTED GLASS
+   ========================================================= */
+
+.panel {
+
+  position: relative;
+
+  isolation: isolate;
+
+  min-width: 0;
+
+  padding: var(--padding);
+
+  border-radius: var(--radius);
+
+  border: 1px solid var(--glass-border);
+
+  background:
+
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .095),
+      rgba(255, 255, 255, .018) 50%,
+      rgba(255, 255, 255, .035)
+    ),
+
+    var(--glass-dark);
+
+  backdrop-filter:
+    blur(var(--blur))
+    saturate(var(--saturation));
+
+  -webkit-backdrop-filter:
+    blur(var(--blur))
+    saturate(var(--saturation));
+
+  box-shadow:
+
+    0 8px 32px var(--glass-shadow),
+
+    inset 0 1px 0 var(--glass-highlight),
+
+    inset 1px 0 0 rgba(255,255,255,.05),
+
+    inset 0 -1px 0 rgba(255,255,255,.04);
+
+  text-shadow:
+    0 1px 5px rgba(0,0,0,.36);
+
+  transition:
+    background-color 8s ease,
+    border-color 8s ease,
+    color 8s ease;
+
+}
+
+.panel::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  z-index: -1;
+
+  background:
+
+    linear-gradient(
+      125deg,
+      rgba(255,255,255,.075),
+      transparent 38%
+    );
+
+}
+
+/* =========================================================
+   CALENDAR GLASS
    ========================================================= */
 
 .calendar {
-  background: var(--paper);
-  color: var(--ink);
-  min-height: 25vh;
-  overflow: hidden;
+
+  background:
+
+    linear-gradient(
+      140deg,
+      rgba(255,255,255,.18),
+      rgba(255,255,255,.04)
+    ),
+
+    var(--glass-light);
+
+  color: var(--calendar-text);
+
+  text-shadow:
+    0 1px 3px rgba(255,255,255,.28);
+
 }
 
-.calendar.busy {
-  flex: 1;
+.night .calendar {
+
+  text-shadow:
+    0 1px 5px rgba(0,0,0,.35);
+
 }
+
+/* =========================================================
+   FALLBACK FOR BROWSERS WITHOUT BACKDROP BLUR
+   ========================================================= */
+
+@supports not (
+  (backdrop-filter: blur(1px)) or
+  (-webkit-backdrop-filter: blur(1px))
+) {
+
+  .panel {
+
+    background: rgba(19, 37, 61, .76);
+
+  }
+
+  .calendar {
+
+    background: rgba(245, 247, 250, .82);
+
+  }
+
+  .night .calendar {
+
+    background: rgba(12, 29, 58, .78);
+
+  }
+
+}
+
+/* =========================================================
+   CALENDAR
+   ========================================================= */
 
 .calendar-header {
+
   display: flex;
+
   align-items: center;
-  gap: .55em;
-  margin-bottom: 1em;
+
+  gap: .6em;
+
+  margin-bottom: .95em;
+
 }
 
 .calendar-header h1 {
-  font-size: 2.5em;
+
+  font-size: 2.45em;
+
   line-height: 1.1;
+
 }
 
 #prev,
 #next {
-  font-size: 1.7em;
+
+  font-size: 1.75em;
+
   padding: .1em .3em;
+
 }
 
 #now {
-  font-size: .85em;
+
   border: 1px solid currentColor;
-  opacity: .8;
+
+  font-size: .82em;
+
+  opacity: .82;
+
+  padding: .35em .75em;
+
 }
 
 .legend {
+
   display: flex;
-  align-items: center;
-  gap: .85em;
+
   margin-left: auto;
+
+  gap: .9em;
+
   font-size: .85em;
-  font-weight: 500;
+
+  font-weight: 550;
+
 }
 
 .legend-item {
+
   display: flex;
+
   align-items: center;
+
   gap: .35em;
+
 }
 
 .dot {
+
   width: .75em;
+
   height: .75em;
+
+  border-radius: .2em;
+
   display: inline-block;
-  border-radius: .22em;
+
 }
 
 .week {
+
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: .45em;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: .48em;
+
 }
 
 .column {
+
   min-width: 0;
+
 }
 
 .day {
+
+  padding: .45em .1em;
+
+  border-radius: .7em;
+
   text-align: center;
-  border-radius: .65em;
-  padding: .45em .15em;
+
   margin-bottom: .65em;
+
 }
 
 .day-name {
+
   display: block;
+
   font-size: 1em;
-  font-weight: 500;
+
+  font-weight: 550;
+
 }
 
 .day-number {
+
   display: block;
+
   font-family: Georgia, serif;
+
   font-size: 2.15em;
+
   font-weight: 600;
+
   line-height: 1.15;
+
 }
 
 .day.today {
-  background: rgba(62,137,255,.24);
+
+  background: rgba(54, 133, 255, .25);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(66,133,244,.25);
+
 }
 
 .night .day.today {
-  background: rgba(46,116,239,.35);
-  box-shadow: inset 0 0 0 1px rgba(91,160,255,.65);
+
+  background: rgba(46, 116, 239, .32);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(91,160,255,.55);
+
 }
 
 .day.weekend {
-  opacity: .85;
+
+  opacity: .88;
+
 }
+
+/* =========================================================
+   CONTENT-AWARE CALENDAR SIZING
+   ========================================================= */
+
+.calendar.empty {
+
+  min-height: 0;
+
+}
+
+.calendar.quiet {
+
+  min-height: 24vh;
+
+}
+
+.calendar.normal {
+
+  min-height: 33vh;
+
+}
+
+.calendar.busy {
+
+  flex: 1;
+
+  min-height: 42vh;
+
+}
+
+/* =========================================================
+   EVENT CARDS
+   ========================================================= */
 
 .event {
-  background: rgba(255,255,255,.65);
-  border-top: .25em solid var(--event-color);
-  border-radius: .5em;
-  padding: .6em .48em;
-  margin-bottom: .55em;
-  overflow-wrap: anywhere;
-}
 
-.night .event {
-  background: rgba(99,145,215,.17);
+  position: relative;
+
+  overflow-wrap: anywhere;
+
+  border-radius: .55em;
+
+  border-top:
+    .25em solid var(--event-color);
+
+  background: var(--event-background);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 2px 6px rgba(0,0,0,.045);
+
+  margin-bottom: .5em;
+
+  padding: .6em .5em;
+
 }
 
 .event-title {
-  font-size: .96em;
+
   font-weight: 650;
+
+  font-size: .97em;
+
   line-height: 1.2;
+
 }
 
 .event-time {
-  font-size: .81em;
-  margin-top: .3em;
-  opacity: .88;
+
+  font-size: .82em;
+
+  margin-top: .32em;
+
+  opacity: .92;
+
 }
 
 .event-location {
-  font-size: .75em;
-  margin-top: .35em;
-  opacity: .75;
+
+  display: block;
+
+  font-size: .78em;
+
+  font-weight: 450;
+
+  margin-top: .38em;
+
+  color: var(--calendar-muted);
+
+  line-height: 1.25;
+
 }
 
 .event.past {
-  opacity: .53;
+
+  opacity: .5;
+
 }
 
 .event.active {
-  box-shadow: 0 0 0 2px var(--event-color);
+
+  box-shadow:
+    0 0 0 2px var(--event-color);
+
 }
 
 #calendar-status {
-  margin-top: .75em;
+
   font-size: .82em;
-  opacity: .75;
+
+  margin-top: .75em;
+
+  opacity: .8;
+
 }
 
 #calendar-status:empty {
+
   display: none;
+
 }
 
 /* =========================================================
-   UP NEXT
+   UP NEXT PANEL
    ========================================================= */
 
 .upcoming {
+
   margin-top: auto;
-  padding: 2vw 2.5vw;
+
+  padding:
+    clamp(20px, 2vw, 48px)
+    clamp(20px, 2.4vw, 64px);
+
 }
 
 .section-label {
+
   font-size: .95em;
+
   text-transform: uppercase;
-  letter-spacing: .12em;
-  font-weight: 600;
-  opacity: .85;
+
+  letter-spacing: .13em;
+
+  font-weight: 650;
+
+  opacity: .88;
+
   margin-bottom: .85em;
+
 }
 
 .upcoming-row {
+
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
-  gap: 1.5em;
+
+  gap: 1.3em;
+
   flex-wrap: wrap;
+
 }
 
 #event-details {
+
   flex: 1;
+
   min-width: 0;
-  border-left: .4em solid var(--event-color, #4285f4);
+
+  border-left:
+    .4em solid var(--event-color, #4285f4);
+
   padding-left: 1.15em;
+
   overflow-wrap: anywhere;
+
 }
 
 #event-details h2 {
+
   font-size: 2.8em;
-  line-height: 1.1;
+
+  line-height: 1.08;
+
 }
 
 #event-details p {
-  font-size: 1.35em;
+
+  font-size: 1.33em;
+
   margin-top: .35em;
+
 }
 
 #event-details .location {
-  font-size: 1.05em;
-  opacity: .85;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: .45em;
+
+  font-size: 1.07em;
+
+  opacity: .9;
+
   margin-top: .6em;
+
+}
+
+.location svg {
+
+  width: 1.1em;
+
+  height: 1.1em;
+
+  flex-shrink: 0;
+
 }
 
 #countdown {
-  background: #c5dcff;
+
+  background: rgba(194, 220, 255, .88);
+
   color: #102e60;
+
+  text-shadow: none;
+
+  padding: .55em .85em;
+
   border-radius: .65em;
-  padding: .55em .9em;
-  font-size: 1.35em;
+
+  font-size: 1.3em;
+
   font-weight: 650;
+
   white-space: nowrap;
+
 }
 
 #countdown.soon {
-  background: #ffe0a1;
+
+  background: rgba(255, 221, 145, .93);
+
   color: #664000;
+
 }
 
 #countdown.urgent {
-  background: #ffb6ad;
+
+  background: rgba(255, 178, 169, .95);
+
   color: #711c15;
+
 }
 
 #countdown.live {
-  background: #b5efd2;
+
+  background: rgba(177, 241, 209, .92);
+
   color: #145735;
+
 }
 
 #additional-info {
-  margin-top: 1.4em;
+
+  margin-top: 1.3em;
+
   padding-top: 1em;
-  border-top: 1px solid rgba(255,255,255,.25);
-  font-size: 1.1em;
+
+  border-top: 1px solid var(--separator);
+
+  font-size: 1.05em;
+
+  line-height: 1.4;
+
 }
 
 /* =========================================================
-   CLOCK AND WEATHER
+   CLOCK
    ========================================================= */
 
 .sidebar {
+
   display: flex;
+
   flex-direction: column;
-  min-width: 0;
+
   text-align: center;
+
 }
 
 #time {
-  font-size: 5.25vw;
-  font-weight: 450;
-  letter-spacing: -.055em;
+
+  font-size: 5.2vw;
+
   line-height: 1.1;
+
+  font-weight: 450;
+
+  letter-spacing: -.055em;
+
   white-space: nowrap;
+
   font-variant-numeric: tabular-nums;
+
 }
 
 #date {
-  font-size: 1.35em;
-  margin-top: .35em;
+
+  font-size: 1.3em;
+
   font-weight: 500;
+
+  margin-top: .4em;
+
 }
 
+/* =========================================================
+   CURRENT WEATHER
+   ========================================================= */
+
 .current-weather {
+
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
 
-  margin-top: 1.25em;
   padding: 1.15em 0;
 
-  border-top: 1px solid rgba(255,255,255,.28);
+  margin-top: 1.2em;
+
+  border-top: 1px solid var(--separator);
+
 }
 
 .weather-city {
-  font-size: 1.35em;
-  margin-bottom: .65em;
+
+  font-size: 1.3em;
+
   font-weight: 450;
+
+  margin-bottom: .65em;
+
 }
 
 .current-row {
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
-  gap: 1.35em;
+
+  gap: 1.25em;
+
 }
 
 .current-icon {
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
+
 }
 
 .current-icon svg {
-  width: 5.5em;
-  height: 5.5em;
+
+  width: 5.3em;
+
+  height: 5.3em;
+
 }
 
 .current-temperature {
-  font-size: 3.8em;
+
+  font-size: 3.65em;
+
   font-weight: 550;
-  line-height: 1.1;
+
   letter-spacing: -.045em;
+
+  line-height: 1.05;
+
 }
 
 .current-condition {
-  font-size: 1.25em;
-  margin-top: .25em;
+
+  font-size: 1.24em;
+
+  margin-top: .3em;
+
 }
 
 .current-extra {
-  margin-top: .7em;
+
   font-size: .88em;
-  opacity: .8;
+
+  margin-top: .75em;
+
+  opacity: .9;
+
 }
 
+/* =========================================================
+   FOUR-DAY FORECAST
+   ========================================================= */
+
 #forecast {
+
   display: grid;
+
   grid-template-rows: repeat(4, 1fr);
+
   flex: 1;
+
 }
 
 .forecast-row {
-  display: flex;
-  align-items: center;
-  gap: .85em;
-  text-align: left;
-  padding: .75em .15em;
 
-  border-top: 1px solid rgba(255,255,255,.24);
+  display: flex;
+
+  align-items: center;
+
+  gap: .85em;
+
+  text-align: left;
+
+  border-top: 1px solid var(--separator);
+
+  padding: .75em .1em;
+
 }
 
 .forecast-icon {
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
+
 }
 
 .forecast-icon svg {
-  width: 3em;
-  height: 3em;
+
+  width: 3.1em;
+
+  height: 3.1em;
+
 }
 
 .forecast-details {
+
   flex: 1;
+
   min-width: 0;
+
 }
 
 .forecast-day {
-  font-size: 1.1em;
+
+  font-size: 1.15em;
+
   font-weight: 600;
+
 }
 
 .forecast-condition {
-  font-size: .85em;
+
+  font-size: .87em;
+
   margin-top: .15em;
+
 }
 
 .forecast-precip {
-  font-size: .75em;
-  opacity: .75;
+
+  font-size: .77em;
+
   margin-top: .15em;
+
+  opacity: .8;
+
 }
 
 .forecast-temperatures {
+
   display: flex;
+
   align-items: baseline;
-  gap: .45em;
+
   white-space: nowrap;
+
+  gap: .45em;
+
 }
 
 .high {
-  font-size: 1.45em;
+
+  font-size: 1.4em;
+
   font-weight: 600;
+
 }
 
 .low {
+
   font-size: 1.05em;
+
   opacity: .75;
+
 }
 
 /* =========================================================
@@ -551,116 +1169,177 @@ body.night #wash {
    ========================================================= */
 
 .world-clocks {
-  grid-column: 1 / -1;
+
   display: flex;
+
   align-items: center;
-  padding: 1vw .5vw;
+
+  padding:
+    clamp(12px, 1vw, 32px)
+    .5vw;
+
 }
 
 .city {
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
+
   gap: .7em;
+
   flex: 1;
+
   min-width: 0;
+
   flex-wrap: wrap;
+
 }
 
 .city + .city {
-  border-left: 1px solid rgba(255,255,255,.35);
+
+  border-left: 1px solid var(--separator);
+
 }
 
 .city-name {
+
   font-size: 1em;
+
   font-weight: 550;
+
 }
 
 .city-time {
+
   font-size: 1.35em;
+
   font-weight: 600;
+
   white-space: nowrap;
+
   font-variant-numeric: tabular-nums;
+
 }
 
 .city-temp {
+
   font-size: 1em;
+
+  white-space: nowrap;
+
 }
 
 .city-condition {
+
   font-size: .82em;
-  opacity: .82;
+
+  opacity: .85;
+
 }
 
 /* =========================================================
-   ANIMATED WEATHER ICONS
+   WEATHER ANIMATIONS
    ========================================================= */
 
 .wx-icon {
-  display: block;
+
   overflow: visible;
+
+  display: block;
+
   flex-shrink: 0;
+
 }
 
 .wx-icon * {
-  transform-box: fill-box;
-  transform-origin: center;
-}
 
-.wx-sun {
-  animation: wxPulse 4s ease-in-out infinite;
+  transform-box: fill-box;
+
+  transform-origin: center;
+
 }
 
 .wx-rays {
-  transform-origin: 32px 32px;
-  transform-box: view-box;
+
   animation: wxSpin 24s linear infinite;
+
+}
+
+.wx-sun {
+
+  animation: wxPulse 4s ease-in-out infinite;
+
 }
 
 .wx-cloud {
+
   animation: wxDrift 8s ease-in-out infinite;
+
 }
 
 .wx-cloud-back {
+
   animation: wxDriftBack 12s ease-in-out infinite;
+
   opacity: .55;
+
 }
 
 .wx-moon {
+
   animation: wxFloat 6s ease-in-out infinite;
+
 }
 
 .wx-star {
+
   animation: wxTwinkle 3s ease-in-out infinite;
+
 }
 
 .wx-rain {
+
   animation: wxRain 1s linear infinite;
+
 }
 
 .wx-snow {
+
   animation: wxSnow 3s ease-in-out infinite;
+
 }
 
 .wx-lightning {
+
   animation: wxFlash 5s linear infinite;
+
 }
 
 .wx-wind {
+
   animation: wxWind 3s ease-in-out infinite;
+
 }
 
 .wx-fog {
+
   animation: wxFog 5s ease-in-out infinite;
+
 }
 
 @keyframes wxSpin {
+
   to {
     transform: rotate(360deg);
   }
+
 }
 
 @keyframes wxPulse {
+
   0%, 100% {
     transform: scale(1);
   }
@@ -668,9 +1347,11 @@ body.night #wash {
   50% {
     transform: scale(1.08);
   }
+
 }
 
 @keyframes wxDrift {
+
   0%, 100% {
     transform: translateX(-3px);
   }
@@ -678,9 +1359,11 @@ body.night #wash {
   50% {
     transform: translateX(3px);
   }
+
 }
 
 @keyframes wxDriftBack {
+
   0%, 100% {
     transform: translateX(4px);
   }
@@ -688,9 +1371,11 @@ body.night #wash {
   50% {
     transform: translateX(-4px);
   }
+
 }
 
 @keyframes wxFloat {
+
   0%, 100% {
     transform: translateY(0);
   }
@@ -698,9 +1383,11 @@ body.night #wash {
   50% {
     transform: translateY(-2px);
   }
+
 }
 
 @keyframes wxTwinkle {
+
   0%, 100% {
     opacity: .35;
     transform: scale(.8);
@@ -710,9 +1397,11 @@ body.night #wash {
     opacity: 1;
     transform: scale(1.15);
   }
+
 }
 
 @keyframes wxRain {
+
   0% {
     transform: translate(0,-3px);
     opacity: 0;
@@ -726,9 +1415,11 @@ body.night #wash {
     transform: translate(-4px,13px);
     opacity: 0;
   }
+
 }
 
 @keyframes wxSnow {
+
   0% {
     transform: translate(0,-3px);
     opacity: 0;
@@ -750,9 +1441,11 @@ body.night #wash {
     transform: translate(-2px,17px);
     opacity: 0;
   }
+
 }
 
 @keyframes wxFlash {
+
   0%, 70%, 76%, 83%, 100% {
     opacity: .15;
   }
@@ -760,9 +1453,11 @@ body.night #wash {
   72%, 79% {
     opacity: 1;
   }
+
 }
 
 @keyframes wxWind {
+
   0% {
     transform: translateX(-10px);
     opacity: 0;
@@ -776,9 +1471,11 @@ body.night #wash {
     transform: translateX(12px);
     opacity: 0;
   }
+
 }
 
 @keyframes wxFog {
+
   0%, 100% {
     transform: translateX(-3px);
     opacity: .6;
@@ -788,232 +1485,664 @@ body.night #wash {
     transform: translateX(3px);
     opacity: 1;
   }
+
 }
 
 /* =========================================================
-   RESPONSIVE DESIGN
+   ULTRAWIDE DISPLAYS
+   ========================================================= */
+
+@media (min-aspect-ratio: 21/9)
+       and (min-width: 1400px) {
+
+  body {
+
+    font-size: clamp(15px, 1vw, 40px);
+
+  }
+
+  .dashboard {
+
+    grid-template-columns:
+      minmax(0, 1.65fr)
+      minmax(0, 1fr)
+      minmax(0, .9fr);
+
+    grid-template-areas:
+      "calendar upcoming sidebar"
+      "footer footer footer";
+
+  }
+
+  .left {
+
+    display: contents;
+
+  }
+
+  .calendar {
+
+    grid-area: calendar;
+
+    align-self: start;
+
+  }
+
+  .upcoming {
+
+    grid-area: upcoming;
+
+    align-self: center;
+
+    margin: 0;
+
+  }
+
+  .upcoming-row {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+  }
+
+  #event-details h2 {
+
+    font-size: 2.3em;
+
+  }
+
+  #time {
+
+    font-size: 3.8vw;
+
+  }
+
+}
+
+/* =========================================================
+   LANDSCAPE TABLETS AND SMALLER DESKTOPS
    ========================================================= */
 
 @media (max-width: 1250px) {
 
-  .legend {
-    display: none;
+  :root {
+
+    --blur: 18px;
+
+    --padding: clamp(12px, 1.4vw, 22px);
+
   }
 
-  .city {
-    gap: .4em;
+  .legend {
+
+    display: none;
+
   }
 
   .calendar-header h1 {
-    font-size: 2.1em;
+
+    font-size: 2.05em;
+
   }
-
-  .current-temperature {
-    font-size: 3em;
-  }
-
-  .current-icon svg {
-    width: 4em;
-    height: 4em;
-  }
-
-  #event-details h2 {
-    font-size: 2.3em;
-  }
-
-}
-
-@media (max-aspect-ratio: 6/5),
-       (max-width: 990px) {
-
-  :root {
-    --gap: 2vw;
-    --radius: 1em;
-  }
-
-  .dashboard {
-    display: flex;
-    flex-direction: column;
-    padding: 2vw;
-  }
-
-  .panel {
-    padding: 1.2em;
-  }
-
-  .calendar {
-    min-height: 0;
-  }
-
-  .sidebar {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-
-  #time {
-    font-size: 8vw;
-  }
-
-  .current-weather {
-    margin: 0;
-    border: none;
-  }
-
-  #forecast {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: auto;
-  }
-
-  .forecast-row {
-    flex-direction: column;
-    text-align: center;
-    gap: .35em;
-  }
-
-  .city {
-    flex-direction: column;
-    gap: .25em;
-  }
-
-  .upcoming {
-    margin-top: 0;
-  }
-
-}
-
-@media (max-width: 720px) {
 
   .calendar-header {
-    gap: .25em;
-  }
 
-  .calendar-header h1 {
-    font-size: 1.55em;
-  }
-
-  .week {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .column {
-    display: grid;
-    grid-template-columns: 5em minmax(0, 1fr);
     gap: .4em;
-    padding: .4em 0;
-    border-top: 1px solid rgba(125,140,170,.25);
-  }
 
-  .day {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .35em;
-    margin: 0;
   }
 
   .day-number {
-    font-size: 1.2em;
+
+    font-size: 1.9em;
+
   }
 
   .event {
-    grid-column: 2;
-    margin: 0;
-    border-top: none;
-    border-left: .25em solid var(--event-color);
-  }
 
-  #event-details h2 {
-    font-size: 2em;
-  }
+    padding: .5em .4em;
 
-  #event-details p {
-    font-size: 1.05em;
-  }
-
-  .upcoming-row {
-    display: block;
-  }
-
-  #countdown {
-    display: inline-block;
-    margin-top: 1em;
-    font-size: 1.05em;
-  }
-
-  #date {
-    font-size: .95em;
-  }
-
-  .current-row {
-    gap: .5em;
   }
 
   .current-temperature {
-    font-size: 2.25em;
+
+    font-size: 3em;
+
   }
 
   .current-icon svg {
+
+    width: 4em;
+
+    height: 4em;
+
+  }
+
+  #event-details h2 {
+
+    font-size: 2.2em;
+
+  }
+
+  .city {
+
+    gap: .4em;
+
+  }
+
+  .city-time {
+
+    font-size: 1.2em;
+
+  }
+
+  .current-weather {
+
+    padding: .9em 0;
+
+  }
+
+  .forecast-row {
+
+    padding: .6em 0;
+
+  }
+
+}
+
+/* =========================================================
+   SHORT LANDSCAPE SCREENS
+   ========================================================= */
+
+@media (max-height: 800px)
+       and (min-aspect-ratio: 6/5) {
+
+  :root {
+
+    --gap: clamp(8px, 1vw, 16px);
+
+    --padding: clamp(10px, 1.15vw, 20px);
+
+    --radius: 16px;
+
+  }
+
+  body {
+
+    font-size: clamp(13px, 1.1vw, 22px);
+
+  }
+
+  .calendar-header {
+
+    margin-bottom: .6em;
+
+  }
+
+  .calendar-header h1 {
+
+    font-size: 2em;
+
+  }
+
+  .day {
+
+    padding: .3em .1em;
+
+    margin-bottom: .4em;
+
+  }
+
+  .day-number {
+
+    font-size: 1.8em;
+
+  }
+
+  .upcoming {
+
+    padding: 1.4em 1.7em;
+
+  }
+
+  .section-label {
+
+    margin-bottom: .6em;
+
+  }
+
+  #event-details h2 {
+
+    font-size: 2.1em;
+
+  }
+
+  #event-details p {
+
+    font-size: 1.15em;
+
+  }
+
+  #additional-info {
+
+    margin-top: .8em;
+
+    padding-top: .7em;
+
+  }
+
+  #time {
+
+    font-size: min(5vw, 9vh);
+
+  }
+
+  #date {
+
+    font-size: 1.15em;
+
+  }
+
+  .current-weather {
+
+    padding: .7em 0;
+
+    margin-top: .8em;
+
+  }
+
+  .weather-city {
+
+    margin-bottom: .4em;
+
+    font-size: 1.1em;
+
+  }
+
+  .current-temperature {
+
+    font-size: 2.8em;
+
+  }
+
+  .current-icon svg {
+
+    width: 3.7em;
+
+    height: 3.7em;
+
+  }
+
+  .current-extra {
+
+    margin-top: .4em;
+
+  }
+
+  .forecast-row {
+
+    padding: .45em 0;
+
+  }
+
+  .forecast-icon svg {
+
     width: 2.7em;
+
     height: 2.7em;
+
+  }
+
+  .world-clocks {
+
+    padding: .8em .4em;
+
+  }
+
+}
+
+/* =========================================================
+   PORTRAIT TABLETS AND SQUARE DISPLAYS
+   ========================================================= */
+
+@media (max-aspect-ratio: 6/5),
+       (max-width: 850px) {
+
+  :root {
+
+    --gap: clamp(10px, 2vw, 24px);
+
+    --radius: 18px;
+
+    --padding: clamp(14px, 2.5vw, 28px);
+
+  }
+
+  .dashboard {
+
+    display: flex;
+
+    flex-direction: column;
+
+  }
+
+  .left {
+
+    gap: var(--gap);
+
+  }
+
+  .calendar.empty,
+  .calendar.quiet,
+  .calendar.normal,
+  .calendar.busy {
+
+    min-height: 0;
+
+  }
+
+  .sidebar {
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    align-items: center;
+
+  }
+
+  #time {
+
+    font-size: 8vw;
+
+  }
+
+  .current-weather {
+
+    border: none;
+
+    margin: 0;
+
+  }
+
+  #forecast {
+
+    grid-column: 1 / -1;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    grid-template-rows: auto;
+
+    margin-top: .75em;
+
+  }
+
+  .forecast-row {
+
+    flex-direction: column;
+
+    text-align: center;
+
+    gap: .4em;
+
+  }
+
+  .forecast-details {
+
+    flex: initial;
+
+  }
+
+  .city {
+
+    flex-direction: column;
+
+    gap: .25em;
+
+  }
+
+  .upcoming {
+
+    margin-top: 0;
+
+  }
+
+}
+
+/* =========================================================
+   SMARTPHONES
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+  body {
+
+    font-size: 15px;
+
+  }
+
+  .calendar-header {
+
+    gap: .2em;
+
+  }
+
+  .calendar-header h1 {
+
+    font-size: 1.55em;
+
+  }
+
+  #prev,
+  #next {
+
+    font-size: 1.5em;
+
+  }
+
+  .week {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0;
+
+  }
+
+  .column {
+
+    display: grid;
+
+    grid-template-columns:
+      5em minmax(0, 1fr);
+
+    gap: .45em;
+
+    padding: .4em 0;
+
+    border-top:
+      1px solid rgba(130,145,175,.32);
+
+  }
+
+  .day {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: .35em;
+
+    margin: 0;
+
+  }
+
+  .day-number {
+
+    font-size: 1.2em;
+
+  }
+
+  .event {
+
+    grid-column: 2;
+
+    border-top: none;
+
+    border-left:
+      .25em solid var(--event-color);
+
+    margin: 0;
+
+    padding: .65em .75em;
+
+  }
+
+  #event-details h2 {
+
+    font-size: 1.9em;
+
+  }
+
+  #event-details p {
+
+    font-size: 1.1em;
+
+  }
+
+  .upcoming-row {
+
+    display: block;
+
+  }
+
+  #countdown {
+
+    display: inline-block;
+
+    font-size: 1em;
+
+    margin-top: 1em;
+
+  }
+
+  #date {
+
+    font-size: .95em;
+
+  }
+
+  .current-row {
+
+    gap: .5em;
+
+  }
+
+  .current-temperature {
+
+    font-size: 2em;
+
+  }
+
+  .current-icon svg {
+
+    width: 2.7em;
+
+    height: 2.7em;
+
   }
 
   .current-condition,
   .weather-city {
+
     font-size: .95em;
+
   }
 
   .current-extra {
+
     font-size: .75em;
+
   }
 
   .forecast-row {
+
     font-size: .8em;
+
   }
 
   .forecast-icon svg {
-    width: 2.7em;
-    height: 2.7em;
+
+    width: 2.6em;
+
+    height: 2.6em;
+
+  }
+
+  .forecast-temperatures {
+
+    gap: .3em;
+
   }
 
   .city {
+
     font-size: .8em;
+
     text-align: center;
+
   }
 
   .city-time {
+
     font-size: 1.1em;
+
   }
 
   .city-condition {
+
     display: none;
+
   }
 
 }
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
   *,
   *::before,
   *::after {
+
     animation: none !important;
+
     transition: none !important;
+
   }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- BACKGROUND -->
+<!-- BACKGROUND PHOTOGRAPHY -->
 
 <div id="bgA" class="bg"></div>
+
 <div id="bgB" class="bg"></div>
+
 <div id="wash"></div>
 
 <!-- MAIN DASHBOARD -->
@@ -1024,40 +2153,57 @@ body.night #wash {
 
     <!-- WEEKLY CALENDAR -->
 
-    <section class="panel calendar" id="calendar">
+    <section class="panel calendar quiet"
+             id="calendar">
 
       <div class="calendar-header">
 
-        <button id="prev" aria-label="Previous week">
+        <button id="prev"
+                aria-label="Previous week">
           &#8249;
         </button>
 
         <h1 id="month"></h1>
 
-        <button id="next" aria-label="Next week">
+        <button id="next"
+                aria-label="Next week">
           &#8250;
         </button>
 
-        <button id="now">Today</button>
+        <button id="now">
+          Today
+        </button>
 
         <div class="legend">
 
           <div class="legend-item">
+
             <span class="dot"
-              style="background:#ef4444"></span>
+                  style="background:#ef4444">
+            </span>
+
             Work
+
           </div>
 
           <div class="legend-item">
+
             <span class="dot"
-              style="background:#2979ff"></span>
+                  style="background:#2979ff">
+            </span>
+
             Family
+
           </div>
 
           <div class="legend-item">
+
             <span class="dot"
-              style="background:#28a745"></span>
+                  style="background:#28a745">
+            </span>
+
             Fitness
+
           </div>
 
         </div>
@@ -1070,18 +2216,23 @@ body.night #wash {
 
     </section>
 
-    <!-- UPCOMING EVENTS -->
+    <!-- UP NEXT -->
 
     <section class="panel upcoming">
 
-      <div class="section-label" id="event-label">
+      <div class="section-label"
+           id="event-label">
+
         Up Next
+
       </div>
 
       <div class="upcoming-row">
 
         <div id="event-details">
+
           <h2>Loading calendar...</h2>
+
         </div>
 
         <div id="countdown" hidden></div>
@@ -1094,7 +2245,7 @@ body.night #wash {
 
   </div>
 
-  <!-- WEATHER AND CLOCK -->
+  <!-- CLOCK AND WEATHER -->
 
   <aside class="panel sidebar">
 
@@ -1110,7 +2261,9 @@ body.night #wash {
          id="current-weather">
 
       <div class="weather-city">
+
         South Jordan
+
       </div>
 
       <div>Loading weather...</div>
@@ -1161,43 +2314,104 @@ const CITIES = [
 ];
 
 const FORECAST_CITY = 0;
+
 const FORECAST_DAYS = 5;
 
 const WINDY_MPH = 20;
 
 const PHOTO_SECONDS = 45;
+
 const WEATHER_MINUTES = 15;
+
 const CALENDAR_MINUTES = 5;
 
 const CALENDAR_URL =
   "https://script.google.com/macros/s/AKfycbwjfv_MYDgP82QxTajXE2hY4Lz678RwTHnPwDnMwTMG83H6mtZrHBFnbMYGZcKgBV15/exec";
 
 /* =========================================================
+   OPTIONAL LOCATION NICKNAMES
+
+   Add custom venue names here if Google Calendar
+   supplies only the street address.
+
+   Example:
+
+   "123 Main Street": "Basketball Gym"
+
+   Avoid adding private home addresses to a public repo.
+   ========================================================= */
+
+const LOCATION_ALIASES = {
+
+};
+
+/* =========================================================
    BACKGROUND PHOTOS
    ========================================================= */
 
-const PHOTOS = [
+const PHOTO_IDS = [
 
-  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2560&q=80",
+  "1506744038136-46273834b3fb",
 
-  "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2560&q=80",
+  "1469474968028-56623f02e42e",
 
-  "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2560&q=80",
+  "1441974231531-c6227db76b6e",
 
-  "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2560&q=80",
+  "1470071459604-3b5ec3a7fe05",
 
-  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2560&q=80"
+  "1501785888041-af3ef285b470"
 
 ];
 
 let photoIndex = 0;
+
 let frontLayer = true;
+
+function backgroundResolution() {
+
+  const width = window.innerWidth;
+
+  const height = window.innerHeight;
+
+  const density = Math.min(
+    window.devicePixelRatio || 1,
+    2
+  );
+
+  const target =
+    Math.max(width, height) * density;
+
+  if (target <= 1280) {
+    return 1280;
+  }
+
+  if (target <= 1920) {
+    return 1920;
+  }
+
+  if (target <= 2560) {
+    return 2560;
+  }
+
+  return 3840;
+
+}
 
 function nextPhoto() {
 
-  const url = PHOTOS[photoIndex % PHOTOS.length];
+  const id =
+    PHOTO_IDS[photoIndex % PHOTO_IDS.length];
 
   photoIndex++;
+
+  const resolution = backgroundResolution();
+
+  const url =
+    "https://images.unsplash.com/photo-" +
+    id +
+    "?auto=format&fit=crop&w=" +
+    resolution +
+    "&q=80";
 
   const target = document.getElementById(
     frontLayer ? "bgA" : "bgB"
@@ -1215,9 +2429,16 @@ function nextPhoto() {
       `url("${url}")`;
 
     target.classList.add("show");
+
     other.classList.remove("show");
 
     frontLayer = !frontLayer;
+
+  };
+
+  image.onerror = () => {
+
+    console.warn("Unable to load background photo");
 
   };
 
@@ -1226,7 +2447,7 @@ function nextPhoto() {
 }
 
 /* =========================================================
-   UTILITIES
+   GENERAL UTILITIES
    ========================================================= */
 
 const $ = id => document.getElementById(id);
@@ -1234,10 +2455,15 @@ const $ = id => document.getElementById(id);
 function escapeHTML(value) {
 
   return String(value ?? "")
+
     .replace(/&/g, "&amp;")
+
     .replace(/</g, "&lt;")
+
     .replace(/>/g, "&gt;")
+
     .replace(/"/g, "&quot;")
+
     .replace(/'/g, "&#039;");
 
 }
@@ -1245,10 +2471,15 @@ function escapeHTML(value) {
 function formatTime(date, timezone) {
 
   return date.toLocaleTimeString("en-US", {
+
     hour: "numeric",
+
     minute: "2-digit",
+
     hour12: true,
+
     timeZone: timezone
+
   });
 
 }
@@ -1262,9 +2493,13 @@ function shortTime(date) {
 function addDays(date, days) {
 
   return new Date(
+
     date.getFullYear(),
+
     date.getMonth(),
+
     date.getDate() + days
+
   );
 
 }
@@ -1272,9 +2507,13 @@ function addDays(date, days) {
 function sameDay(a, b) {
 
   return (
+
     a.getFullYear() === b.getFullYear() &&
+
     a.getMonth() === b.getMonth() &&
+
     a.getDate() === b.getDate()
+
   );
 
 }
@@ -1282,7 +2521,9 @@ function sameDay(a, b) {
 function dayName(date) {
 
   return date.toLocaleDateString("en-US", {
+
     weekday: "short"
+
   });
 
 }
@@ -1290,17 +2531,25 @@ function dayName(date) {
 function eventDayName(date, now) {
 
   if (sameDay(date, now)) {
+
     return "Today";
+
   }
 
   if (sameDay(date, addDays(now, 1))) {
+
     return "Tomorrow";
+
   }
 
   return date.toLocaleDateString("en-US", {
+
     weekday: "short",
+
     month: "short",
+
     day: "numeric"
+
   });
 
 }
@@ -1310,21 +2559,29 @@ async function fetchJSON(url) {
   const controller = new AbortController();
 
   const timeout = setTimeout(
+
     () => controller.abort(),
+
     20000
+
   );
 
   try {
 
     const response = await fetch(url, {
+
       cache: "no-store",
+
       signal: controller.signal
+
     });
 
     if (!response.ok) {
+
       throw new Error(
         "HTTP error " + response.status
       );
+
     }
 
     return await response.json();
@@ -1338,22 +2595,198 @@ async function fetchJSON(url) {
 }
 
 /* =========================================================
+   VENUE NAME EXTRACTION
+   ========================================================= */
+
+function venueName(location) {
+
+  if (!location) {
+    return "";
+  }
+
+  const raw = String(location).trim();
+
+  if (!raw) {
+    return "";
+  }
+
+  // Match user-defined venue nicknames first.
+
+  for (const [address, nickname]
+       of Object.entries(LOCATION_ALIASES)) {
+
+    if (
+      raw.toLowerCase().includes(
+        address.toLowerCase()
+      )
+    ) {
+
+      return nickname;
+
+    }
+
+  }
+
+  // Do not display web links.
+
+  if (/^(https?:\/\/|www\.)/i.test(raw)) {
+
+    return "";
+
+  }
+
+  const cleaned = raw
+
+    .replace(/\r/g, "")
+
+    .replace(/\n/g, ",")
+
+    .replace(/\s+/g, " ")
+
+    .trim();
+
+  const parts = cleaned
+
+    .split(",")
+
+    .map(part => part.trim())
+
+    .filter(Boolean);
+
+  if (!parts.length) {
+    return "";
+  }
+
+  function looksLikeAddress(text) {
+
+    return (
+
+      /^\d+\s+(?:[NSEW]\s+)?\d+/i.test(text) ||
+
+      /^\d+\s+.*\b(street|st|road|rd|avenue|ave|drive|dr|lane|ln|boulevard|blvd|court|ct|way|parkway|pkwy|highway|hwy|circle|cir|place|pl|terrace|trail)\b/i.test(text) ||
+
+      /^\d+\s+[A-Za-z]/.test(text) ||
+
+      /^\d{5}(-\d{4})?$/.test(text) ||
+
+      /\bP\.?\s*O\.?\s*Box\b/i.test(text)
+
+    );
+
+  }
+
+  let first = parts[0];
+
+  // Hide standalone street addresses.
+
+  if (looksLikeAddress(first)) {
+
+    return "";
+
+  }
+
+  // Remove addresses placed after a dash.
+
+  first = first
+
+    .replace(
+      /\s+[-–—]\s+\d+\s+.*$/,
+      ""
+    )
+
+    .replace(
+      /\s+\(\d+\s+.*\)$/,
+      ""
+    )
+
+    .trim();
+
+  // Strip inline street addresses.
+
+  first = first.replace(
+    /\s+\d{2,}\s+(?:(?:N|S|E|W)\s+)?(?:\d+\s+[NSEW]\b|.*\b(?:street|st|road|rd|ave|avenue|drive|dr|lane|ln|blvd|boulevard|pkwy|parkway|way|highway|hwy)\b).*$/i,
+    ""
+  ).trim();
+
+  // Preserve useful court or room identifiers.
+
+  if (
+
+    /^(court|room|gym|field|building|studio|suite)\s*#?\s*[a-z0-9-]+$/i.test(first) &&
+
+    parts.length > 1 &&
+
+    !looksLikeAddress(parts[1]) &&
+
+    !/\d{5}/.test(parts[1])
+
+  ) {
+
+    return first + " · " + parts[1];
+
+  }
+
+  return first;
+
+}
+
+function locationIcon() {
+
+  return `
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+
+      <path d="
+        M20 10
+        C20 16 12 22 12 22
+        C12 22 4 16 4 10
+        A8 8 0 1 1 20 10
+        Z
+      "/>
+
+      <circle cx="12" cy="10" r="2.5"/>
+
+    </svg>
+
+  `;
+
+}
+
+/* =========================================================
    GOOGLE CALENDAR COLORS
    ========================================================= */
 
 const EVENT_COLORS = {
 
   0: "#4285f4",
+
   1: "#9987ec",
+
   2: "#39bd97",
+
   3: "#a864dc",
+
   4: "#fa7676",
+
   5: "#efb634",
+
   6: "#ff8839",
+
   7: "#26b9ca",
+
   8: "#8992a0",
+
   9: "#2979ff",
+
   10: "#28a745",
+
   11: "#ef4444"
 
 };
@@ -1370,12 +2803,17 @@ function eventColor(event) {
    ========================================================= */
 
 let events = [];
+
 let weekOffset = 0;
+
 let lastCalendarSync = null;
+
 let calendarFailed = false;
 
-let dailyWeather = null;
 let currentWeather = null;
+
+let dailyWeather = null;
+
 let weatherFailed = false;
 
 async function loadCalendar() {
@@ -1385,64 +2823,94 @@ async function loadCalendar() {
     const data = await fetchJSON(CALENDAR_URL);
 
     if (!Array.isArray(data)) {
-      throw new Error("Invalid calendar response");
+
+      throw new Error("Invalid calendar data");
+
     }
 
     events = data.map(event => ({
 
       title: event.t || "Untitled event",
-      location: event.l || "",
+
+      location: venueName(event.l),
+
       allDay: Boolean(event.a),
+
       k: event.k,
+
       start: new Date(event.s),
+
       end: new Date(event.e)
 
     }))
 
     .filter(event =>
+
       !isNaN(event.start) &&
+
       !isNaN(event.end) &&
+
       event.end > event.start
+
     )
 
     .sort((a, b) =>
+
       a.start - b.start
+
     );
 
     lastCalendarSync = new Date();
+
     calendarFailed = false;
 
   } catch (error) {
 
-    console.warn("Calendar update failed", error);
+    console.warn(
+      "Calendar update failed",
+      error
+    );
 
     calendarFailed = true;
 
   }
 
   drawCalendar();
+
   updateUpcoming();
 
 }
 
 /* =========================================================
-   WEEKLY CALENDAR RENDERER
+   EVENT TIME FORMATTING
    ========================================================= */
 
 function eventTimeRange(event) {
 
   if (event.allDay) {
+
     return "All day";
+
   }
 
   const start = shortTime(event.start);
+
   const end = shortTime(event.end);
 
   if (!sameDay(event.start, event.end)) {
 
     return (
-      start + " – " +
-      dayName(event.end) + " " + end
+
+      start +
+
+      " – " +
+
+      dayName(event.end) +
+
+      " " +
+
+      end
+
     );
 
   }
@@ -1451,79 +2919,114 @@ function eventTimeRange(event) {
 
 }
 
+/* =========================================================
+   WEEKLY CALENDAR RENDERER
+   ========================================================= */
+
 function drawCalendar() {
 
   const now = new Date();
+
   const today = addDays(now, 0);
 
   const mondayOffset =
     (today.getDay() + 6) % 7;
 
   const weekStart = addDays(
+
     today,
+
     -mondayOffset + weekOffset * 7
+
   );
 
   const weekEnd = addDays(weekStart, 7);
 
   $("month").textContent =
     weekStart.toLocaleDateString("en-US", {
+
       month: "long",
+
       year: "numeric"
+
     });
 
   let html = "";
+
   let totalEvents = 0;
+
   let busiestDay = 0;
 
   for (let i = 0; i < 7; i++) {
 
     const day = addDays(weekStart, i);
+
     const nextDay = addDays(day, 1);
 
     const todaysEvents = events.filter(event =>
+
       event.start < nextDay &&
+
       event.end > day
+
     );
 
     totalEvents += todaysEvents.length;
 
     busiestDay = Math.max(
+
       busiestDay,
+
       todaysEvents.length
+
     );
 
     let dayClass = "day";
 
     if (sameDay(day, today)) {
+
       dayClass += " today";
+
     }
 
     if (i >= 5) {
+
       dayClass += " weekend";
+
     }
 
     const dateNumber =
+
       day.getDate() === 1
+
         ? day.toLocaleDateString("en-US", {
+
             month: "short"
+
           }) + " 1"
+
         : day.getDate();
 
     html += `
+
       <div class="column">
 
         <div class="${dayClass}">
 
           <span class="day-name">
+
             ${dayName(day)}
+
           </span>
 
           <span class="day-number">
+
             ${dateNumber}
+
           </span>
 
         </div>
+
     `;
 
     for (const event of todaysEvents) {
@@ -1531,41 +3034,63 @@ function drawCalendar() {
       let eventClass = "event";
 
       if (event.end <= now) {
+
         eventClass += " past";
+
       }
 
       if (
+
         !event.allDay &&
+
         event.start <= now &&
+
         event.end > now
+
       ) {
+
         eventClass += " active";
+
       }
 
       html += `
-        <div class="${eventClass}"
-             style="--event-color:${eventColor(event)}">
+
+        <div
+          class="${eventClass}"
+          style="--event-color:${eventColor(event)}">
 
           <div class="event-title">
+
             ${escapeHTML(event.title)}
+
           </div>
 
           <div class="event-time">
+
             ${eventTimeRange(event)}
+
           </div>
 
           ${
-            event.location &&
-            todaysEvents.length <= 2
+
+            event.location
+
               ? `
+
                 <div class="event-location">
+
                   ${escapeHTML(event.location)}
+
                 </div>
+
               `
+
               : ""
+
           }
 
         </div>
+
       `;
 
     }
@@ -1576,18 +3101,61 @@ function drawCalendar() {
 
   $("week").innerHTML = html;
 
-  $("calendar").classList.toggle(
-    "busy",
-    busiestDay >= 3 || totalEvents >= 6
+  /* Dynamic calendar sizing */
+
+  const calendar = $("calendar");
+
+  calendar.classList.remove(
+
+    "empty",
+
+    "quiet",
+
+    "normal",
+
+    "busy"
+
   );
+
+  if (totalEvents === 0) {
+
+    calendar.classList.add("empty");
+
+  } else if (
+
+    totalEvents <= 3 &&
+
+    busiestDay <= 2
+
+  ) {
+
+    calendar.classList.add("quiet");
+
+  } else if (
+
+    totalEvents <= 10 &&
+
+    busiestDay <= 3
+
+  ) {
+
+    calendar.classList.add("normal");
+
+  } else {
+
+    calendar.classList.add("busy");
+
+  }
 
   const status = $("calendar-status");
 
   if (calendarFailed) {
 
     status.textContent = lastCalendarSync
+
       ? "Calendar offline · Last updated " +
         formatTime(lastCalendarSync)
+
       : "Calendar unavailable · Retrying automatically";
 
   } else if (!lastCalendarSync) {
@@ -1600,14 +3168,19 @@ function drawCalendar() {
       8 * 24 * 60 * 60 * 1000;
 
     const earliest =
-      lastCalendarSync.getTime() - retrievalWindow;
+      lastCalendarSync.getTime() -
+      retrievalWindow;
 
     const latest =
-      lastCalendarSync.getTime() + retrievalWindow;
+      lastCalendarSync.getTime() +
+      retrievalWindow;
 
     if (
+
       weekStart.getTime() < earliest ||
+
       weekEnd.getTime() > latest
+
     ) {
 
       status.textContent =
@@ -1615,7 +3188,8 @@ function drawCalendar() {
 
     } else if (totalEvents === 0) {
 
-      status.textContent = "No events this week";
+      status.textContent =
+        "No events this week";
 
     } else {
 
@@ -1634,6 +3208,7 @@ function drawCalendar() {
 $("prev").addEventListener("click", () => {
 
   weekOffset--;
+
   drawCalendar();
 
 });
@@ -1641,6 +3216,7 @@ $("prev").addEventListener("click", () => {
 $("next").addEventListener("click", () => {
 
   weekOffset++;
+
   drawCalendar();
 
 });
@@ -1648,22 +3224,28 @@ $("next").addEventListener("click", () => {
 $("now").addEventListener("click", () => {
 
   weekOffset = 0;
+
   drawCalendar();
 
 });
 
 /* =========================================================
-   UPCOMING EVENTS AND COUNTDOWNS
+   COUNTDOWN FORMATTING
    ========================================================= */
 
 function timeRemaining(milliseconds) {
 
   const totalMinutes = Math.max(
+
     0,
+
     Math.ceil(milliseconds / 60000)
+
   );
 
-  const days = Math.floor(totalMinutes / 1440);
+  const days = Math.floor(
+    totalMinutes / 1440
+  );
 
   const hours = Math.floor(
     (totalMinutes % 1440) / 60
@@ -1674,38 +3256,67 @@ function timeRemaining(milliseconds) {
   const parts = [];
 
   if (days > 0) {
-    parts.push(days + (days === 1 ? " day" : " days"));
+
+    parts.push(
+
+      days +
+
+      (days === 1 ? " day" : " days")
+
+    );
+
   }
 
   if (hours > 0) {
+
     parts.push(hours + " hr");
+
   }
 
-  if (minutes > 0 || parts.length === 0) {
+  if (
+
+    (minutes > 0 && days === 0) ||
+
+    parts.length === 0
+
+  ) {
+
     parts.push(minutes + " min");
+
   }
 
   return parts.join(" ");
 
 }
 
+/* =========================================================
+   UP NEXT
+   ========================================================= */
+
 function updateUpcoming() {
 
   const now = new Date();
 
   const upcoming = events.filter(event =>
+
     !event.allDay &&
+
     event.end > now
+
   );
 
   const event = upcoming[0];
 
   const label = $("event-label");
+
   const details = $("event-details");
+
   const countdown = $("countdown");
+
   const additional = $("additional-info");
 
   countdown.className = "";
+
   countdown.hidden = true;
 
   additional.hidden = true;
@@ -1715,14 +3326,19 @@ function updateUpcoming() {
     label.textContent = "Up Next";
 
     details.style.setProperty(
+
       "--event-color",
+
       "#4285f4"
+
     );
 
     if (!lastCalendarSync) {
 
       details.innerHTML = calendarFailed
+
         ? "<h2>Calendar unavailable</h2>"
+
         : "<h2>Loading calendar...</h2>";
 
     } else {
@@ -1735,19 +3351,29 @@ function updateUpcoming() {
   } else {
 
     const isLive =
+
       event.start <= now &&
+
       event.end > now;
 
-    const isTomorrow =
-      sameDay(event.start, addDays(now, 1));
+    const isTomorrow = sameDay(
+
+      event.start,
+
+      addDays(now, 1)
+
+    );
 
     if (isLive) {
 
       label.textContent = "Happening Now";
 
     } else if (
+
       now.getHours() >= 20 &&
+
       isTomorrow
+
     ) {
 
       label.textContent = "Tomorrow";
@@ -1759,53 +3385,99 @@ function updateUpcoming() {
     }
 
     details.style.setProperty(
+
       "--event-color",
+
       eventColor(event)
+
     );
 
-    const dayText = isLive
-      ? ""
-      : eventDayName(event.start, now) + " · ";
+    const dayText =
+
+      isLive || (
+
+        now.getHours() >= 20 &&
+
+        isTomorrow
+
+      )
+
+        ? ""
+
+        : eventDayName(event.start, now) +
+          " · ";
 
     details.innerHTML = `
 
-      <h2>${escapeHTML(event.title)}</h2>
+      <h2>
+
+        ${escapeHTML(event.title)}
+
+      </h2>
 
       <p>
+
         ${dayText}${eventTimeRange(event)}
+
       </p>
 
       ${
+
         event.location
+
           ? `
-            <p class="location">
-              ${escapeHTML(event.location)}
-            </p>
+
+            <div class="location">
+
+              ${locationIcon()}
+
+              <span>
+
+                ${escapeHTML(event.location)}
+
+              </span>
+
+            </div>
+
           `
+
           : ""
+
       }
 
     `;
 
     const remaining = isLive
+
       ? event.end - now
+
       : event.start - now;
 
     countdown.hidden = false;
 
     countdown.textContent =
+
       (isLive ? "Ends in " : "In ") +
+
       timeRemaining(remaining);
 
     if (isLive) {
 
       countdown.className = "live";
 
-    } else if (remaining <= 15 * 60000) {
+    } else if (
+
+      remaining <= 15 * 60000
+
+    ) {
 
       countdown.className = "urgent";
 
-    } else if (remaining <= 60 * 60000) {
+    } else if (
+
+      remaining <= 60 * 60000
+
+    ) {
 
       countdown.className = "soon";
 
@@ -1814,12 +3486,17 @@ function updateUpcoming() {
   }
 
   const today = addDays(now, 0);
+
   const tomorrow = addDays(now, 1);
 
   const allDayEvents = events.filter(event =>
+
     event.allDay &&
+
     event.start < tomorrow &&
+
     event.end > today
+
   );
 
   let extraText = "";
@@ -1827,18 +3504,27 @@ function updateUpcoming() {
   if (allDayEvents.length > 0) {
 
     extraText =
+
       "Today · " +
+
       allDayEvents
+
         .map(event => event.title)
+
         .join(" · ");
 
   } else if (
+
     now.getHours() >= 20 &&
+
     dailyWeather
+
   ) {
 
     extraText =
+
       "Tomorrow · " +
+
       weatherSummary(dailyWeather, 1);
 
   } else if (upcoming.length > 1) {
@@ -1846,17 +3532,25 @@ function updateUpcoming() {
     const next = upcoming[1];
 
     extraText =
+
       "Then · " +
+
       eventDayName(next.start, now) +
+
       " · " +
+
       shortTime(next.start) +
+
       " · " +
+
       next.title;
 
   } else if (dailyWeather) {
 
     extraText =
+
       "Today · " +
+
       weatherSummary(dailyWeather, 0);
 
   }
@@ -1864,6 +3558,7 @@ function updateUpcoming() {
   if (extraText) {
 
     additional.textContent = extraText;
+
     additional.hidden = false;
 
   }
@@ -1877,46 +3572,67 @@ function updateUpcoming() {
 const WEATHER_CODES = {
 
   0: "Clear",
+
   1: "Mostly clear",
+
   2: "Partly cloudy",
+
   3: "Overcast",
 
   45: "Fog",
+
   48: "Freezing fog",
 
   51: "Light drizzle",
+
   53: "Drizzle",
+
   55: "Heavy drizzle",
+
   56: "Freezing drizzle",
+
   57: "Freezing drizzle",
 
   61: "Light rain",
+
   63: "Rain",
+
   65: "Heavy rain",
+
   66: "Freezing rain",
+
   67: "Freezing rain",
 
   71: "Light snow",
+
   73: "Snow",
+
   75: "Heavy snow",
+
   77: "Snow grains",
 
   80: "Light showers",
+
   81: "Showers",
+
   82: "Heavy showers",
 
   85: "Snow showers",
+
   86: "Heavy snow showers",
 
   95: "Thunderstorm",
+
   96: "Thunderstorm",
+
   99: "Thunderstorm"
 
 };
 
 function conditionName(code) {
 
-  return WEATHER_CODES[code] || "Unavailable";
+  return WEATHER_CODES[code] ||
+         "Unavailable";
 
 }
 
@@ -1938,18 +3654,34 @@ function weatherSummary(daily, index) {
     daily.precipitation_probability_max[index];
 
   return (
+
     condition +
-    " · " + high + "° / " + low + "°" +
-    " · " + (precip ?? "–") + "% precip"
+
+    " · " +
+
+    high + "° / " +
+
+    low + "°" +
+
+    " · " +
+
+    (precip ?? "–") +
+
+    "% precip"
+
   );
 
 }
 
 /* =========================================================
-   ANIMATED WEATHER ICON GENERATOR
+   ANIMATED WEATHER ICONS
    ========================================================= */
 
-function weatherIcon(code, night = false, gust = 0) {
+function weatherIcon(
+  code,
+  night = false,
+  gust = 0
+) {
 
   code = Number(code);
 
@@ -2045,7 +3777,10 @@ function weatherIcon(code, night = false, gust = 0) {
     for (let i = 0; i < amount; i++) {
 
       const x =
-        15 + i * (36 / Math.max(1, amount - 1));
+
+        15 +
+
+        i * (36 / Math.max(1, amount - 1));
 
       drops += `
 
@@ -2075,7 +3810,10 @@ function weatherIcon(code, night = false, gust = 0) {
     for (let i = 0; i < amount; i++) {
 
       const x =
-        13 + i * (38 / Math.max(1, amount - 1));
+
+        13 +
+
+        i * (38 / Math.max(1, amount - 1));
 
       flakes += `
 
@@ -2122,11 +3860,15 @@ function weatherIcon(code, night = false, gust = 0) {
     svg = `
 
       <g transform="translate(21 -1) scale(.65)">
+
         ${night ? moon : sun}
+
       </g>
 
       <g transform="translate(0 14) scale(.85)">
+
         ${cloud}
+
       </g>
 
     `;
@@ -2156,7 +3898,9 @@ function weatherIcon(code, night = false, gust = 0) {
       </g>
 
       <g transform="translate(0 12) scale(.92)">
+
         ${cloud}
+
       </g>
 
     `;
@@ -2169,20 +3913,28 @@ function weatherIcon(code, night = false, gust = 0) {
 
     svg = `
 
-      <path class="wx-fog"
-        d="M10 19 H49"/>
+      <path
+        class="wx-fog"
+        d="M10 19 H49"
+      />
 
-      <path class="wx-fog"
+      <path
+        class="wx-fog"
         style="animation-delay:-1.5s"
-        d="M16 28 H55"/>
+        d="M16 28 H55"
+      />
 
-      <path class="wx-fog"
+      <path
+        class="wx-fog"
         style="animation-delay:-3s"
-        d="M8 37 H47"/>
+        d="M8 37 H47"
+      />
 
-      <path class="wx-fog"
+      <path
+        class="wx-fog"
         style="animation-delay:-2s"
-        d="M17 46 H53"/>
+        d="M17 46 H53"
+      />
 
     `;
 
@@ -2191,13 +3943,19 @@ function weatherIcon(code, night = false, gust = 0) {
   // Snow
 
   else if (
+
     (code >= 71 && code <= 77) ||
+
     code === 85 ||
+
     code === 86
+
   ) {
 
     svg = cloud + snow(
+
       code === 75 || code === 86 ? 7 : 5
+
     );
 
   }
@@ -2228,10 +3986,13 @@ function weatherIcon(code, night = false, gust = 0) {
   else if (code >= 51 && code <= 82) {
 
     const heavy =
+
       [55, 65, 67, 82].includes(code);
 
     svg = cloud + rain(
+
       heavy ? 7 : code < 60 ? 3 : 5
+
     );
 
   }
@@ -2242,7 +4003,7 @@ function weatherIcon(code, night = false, gust = 0) {
 
   }
 
-  // Wind gusts
+  // Animated wind gusts
 
   if (gust >= WINDY_MPH) {
 
@@ -2250,16 +4011,22 @@ function weatherIcon(code, night = false, gust = 0) {
 
       <g stroke-width="2.2">
 
-        <path class="wx-wind"
-          d="M7 49 H27 Q34 49 31 44"/>
+        <path
+          class="wx-wind"
+          d="M7 49 H27 Q34 49 31 44"
+        />
 
-        <path class="wx-wind"
+        <path
+          class="wx-wind"
           style="animation-delay:-1s"
-          d="M16 55 H43"/>
+          d="M16 55 H43"
+        />
 
-        <path class="wx-wind"
+        <path
+          class="wx-wind"
           style="animation-delay:-2s"
-          d="M10 60 H30"/>
+          d="M10 60 H30"
+        />
 
       </g>
 
@@ -2295,20 +4062,27 @@ function weatherIcon(code, night = false, gust = 0) {
 function initializeCities() {
 
   $("cities").innerHTML = CITIES.map(
+
     (city, index) => `
 
       <div class="city" id="city-${index}">
 
         <span class="city-name">
+
           ${escapeHTML(city.name)}
+
         </span>
 
         <span class="city-time">
+
           --:--
+
         </span>
 
         <span class="city-temp">
+
           --°
+
         </span>
 
         <span class="city-condition"></span>
@@ -2316,6 +4090,7 @@ function initializeCities() {
       </div>
 
     `
+
   ).join("");
 
 }
@@ -2325,6 +4100,7 @@ function initializeCities() {
    ========================================================= */
 
 let previousTheme = "";
+
 let previousNightState = null;
 
 function updateTheme() {
@@ -2332,36 +4108,56 @@ function updateTheme() {
   const now = new Date();
 
   let sunrise = new Date(
+
     now.getFullYear(),
+
     now.getMonth(),
+
     now.getDate(),
+
     7, 0
+
   );
 
   let sunset = new Date(
+
     now.getFullYear(),
+
     now.getMonth(),
+
     now.getDate(),
+
     18, 0
+
   );
 
   if (dailyWeather) {
 
-    const todayIndex = dailyWeather.time.findIndex(
-      value => sameDay(
-        new Date(value + "T12:00"),
-        now
-      )
-    );
+    const todayIndex =
+      dailyWeather.time.findIndex(
+
+        value => sameDay(
+
+          new Date(value + "T12:00"),
+
+          now
+
+        )
+
+      );
 
     if (todayIndex >= 0) {
 
       sunrise = new Date(
+
         dailyWeather.sunrise[todayIndex]
+
       );
 
       sunset = new Date(
+
         dailyWeather.sunset[todayIndex]
+
       );
 
     }
@@ -2373,20 +4169,31 @@ function updateTheme() {
   let theme = "day";
 
   if (
-    now.getTime() < sunrise.getTime() - transition ||
-    now.getTime() >= sunset.getTime() + transition
+
+    now.getTime() <
+      sunrise.getTime() - transition ||
+
+    now.getTime() >=
+      sunset.getTime() + transition
+
   ) {
 
     theme = "night";
 
   } else if (
-    now.getTime() < sunrise.getTime() + transition
+
+    now.getTime() <
+      sunrise.getTime() + transition
+
   ) {
 
     theme = "morning";
 
   } else if (
-    now.getTime() >= sunset.getTime() - transition
+
+    now.getTime() >=
+      sunset.getTime() - transition
+
   ) {
 
     theme = "evening";
@@ -2396,6 +4203,7 @@ function updateTheme() {
   if (theme !== previousTheme) {
 
     document.body.className = theme;
+
     previousTheme = theme;
 
   }
@@ -2408,7 +4216,9 @@ function updateTheme() {
     previousNightState = night;
 
     if (currentWeather) {
+
       renderCurrentWeather();
+
     }
 
   }
@@ -2422,7 +4232,9 @@ function updateTheme() {
 function renderCurrentWeather() {
 
   if (!currentWeather) {
+
     return;
+
   }
 
   const city = CITIES[FORECAST_CITY];
@@ -2430,22 +4242,31 @@ function renderCurrentWeather() {
   const weather = currentWeather;
 
   const temperature = Math.round(
+
     weather.temperature_2m
+
   );
 
   const feelsLike = Math.round(
+
     weather.apparent_temperature
+
   );
 
   const wind = Math.round(
+
     weather.wind_speed_10m
+
   );
 
   const gust =
+
     weather.wind_gusts_10m || 0;
 
   const condition = conditionName(
+
     weather.weather_code
+
   );
 
   $("current-weather").innerHTML = `
@@ -2461,9 +4282,13 @@ function renderCurrentWeather() {
       <div class="current-icon">
 
         ${weatherIcon(
+
           weather.weather_code,
+
           previousNightState,
+
           gust
+
         )}
 
       </div>
@@ -2471,11 +4296,15 @@ function renderCurrentWeather() {
       <div>
 
         <div class="current-temperature">
+
           ${temperature}°F
+
         </div>
 
         <div class="current-condition">
+
           ${condition}
+
         </div>
 
       </div>
@@ -2501,7 +4330,9 @@ function renderCurrentWeather() {
 function renderForecast() {
 
   if (!dailyWeather) {
+
     return;
+
   }
 
   const daily = dailyWeather;
@@ -2509,33 +4340,47 @@ function renderForecast() {
   let html = "";
 
   for (
+
     let i = 1;
-    i < Math.min(FORECAST_DAYS, daily.time.length);
+
+    i < Math.min(
+      FORECAST_DAYS,
+      daily.time.length
+    );
+
     i++
+
   ) {
 
     const date = new Date(
+
       daily.time[i] + "T12:00"
+
     );
 
     const code = daily.weather_code[i];
 
     const gust =
+
       daily.wind_gusts_10m_max[i] || 0;
 
     const precip =
+
       daily.precipitation_probability_max[i];
 
     const high = Math.round(
+
       daily.temperature_2m_max[i]
+
     );
 
     const low = Math.round(
+
       daily.temperature_2m_min[i]
+
     );
 
-    const windy =
-      gust >= WINDY_MPH;
+    const windy = gust >= WINDY_MPH;
 
     html += `
 
@@ -2552,7 +4397,9 @@ function renderForecast() {
           <div class="forecast-day">
 
             ${date.toLocaleDateString("en-US", {
+
               weekday: "short"
+
             })}
 
           </div>
@@ -2560,6 +4407,7 @@ function renderForecast() {
           <div class="forecast-condition">
 
             ${conditionName(code)}
+
             ${windy ? " · Windy" : ""}
 
           </div>
@@ -2574,9 +4422,17 @@ function renderForecast() {
 
         <div class="forecast-temperatures">
 
-          <span class="high">${high}°</span>
+          <span class="high">
 
-          <span class="low">${low}°</span>
+            ${high}°
+
+          </span>
+
+          <span class="low">
+
+            ${low}°
+
+          </span>
 
         </div>
 
@@ -2609,23 +4465,32 @@ async function loadWeather() {
         const params = new URLSearchParams({
 
           latitude: city.lat,
+
           longitude: city.lon,
 
           current: [
+
             "temperature_2m",
+
             "apparent_temperature",
+
             "weather_code",
+
             "wind_speed_10m",
+
             "wind_gusts_10m"
+
           ].join(","),
 
           temperature_unit: "fahrenheit",
+
           wind_speed_unit: "mph",
+
           timezone: city.tz,
 
-          forecast_days: home
-            ? FORECAST_DAYS
-            : 1
+          forecast_days:
+
+            home ? FORECAST_DAYS : 1
 
         });
 
@@ -2634,11 +4499,17 @@ async function loadWeather() {
           params.set("daily", [
 
             "weather_code",
+
             "temperature_2m_max",
+
             "temperature_2m_min",
+
             "precipitation_probability_max",
+
             "sunrise",
+
             "sunset",
+
             "wind_gusts_10m_max"
 
           ].join(","));
@@ -2646,36 +4517,55 @@ async function loadWeather() {
         }
 
         const url =
+
           "https://api.open-meteo.com/v1/forecast?" +
+
           params.toString();
 
         const data = await fetchJSON(url);
 
         if (!data.current) {
-          throw new Error("Missing weather data");
+
+          throw new Error(
+            "Missing weather data"
+          );
+
         }
 
         element.querySelector(
+
           ".city-temp"
+
         ).textContent =
-          Math.round(data.current.temperature_2m) +
-          "°F";
+
+          Math.round(
+            data.current.temperature_2m
+          ) + "°F";
 
         element.querySelector(
+
           ".city-condition"
+
         ).textContent =
-          conditionName(data.current.weather_code);
+
+          conditionName(
+            data.current.weather_code
+          );
 
         if (home && data.daily) {
 
           currentWeather = data.current;
+
           dailyWeather = data.daily;
 
           weatherFailed = false;
 
           updateTheme();
+
           renderCurrentWeather();
+
           renderForecast();
+
           updateUpcoming();
 
         }
@@ -2683,13 +4573,19 @@ async function loadWeather() {
       } catch (error) {
 
         console.warn(
+
           "Weather update failed for " +
+
           city.name,
+
           error
+
         );
 
         element.querySelector(
+
           ".city-condition"
+
         ).textContent = "Offline";
 
         if (home) {
@@ -2703,13 +4599,19 @@ async function loadWeather() {
           } else {
 
             $("current-weather").innerHTML = `
+
               <div class="weather-city">
+
                 ${escapeHTML(city.name)}
+
               </div>
 
               <div>
+
                 Weather unavailable
+
               </div>
+
             `;
 
           }
@@ -2735,10 +4637,15 @@ function updateClocks() {
   $("time").textContent = formatTime(now);
 
   $("date").textContent =
+
     now.toLocaleDateString("en-US", {
+
       weekday: "long",
+
       month: "long",
+
       day: "numeric"
+
     });
 
   CITIES.forEach((city, index) => {
@@ -2746,8 +4653,11 @@ function updateClocks() {
     const element = $("city-" + index);
 
     element.querySelector(
+
       ".city-time"
+
     ).textContent =
+
       formatTime(now, city.tz);
 
   });
@@ -2758,14 +4668,17 @@ function updateClocks() {
    AUTOMATIC REFRESH
    ========================================================= */
 
-let previousDate = new Date().toDateString();
+let previousDate =
+  new Date().toDateString();
 
 function updateDashboard() {
 
   const now = new Date();
 
   updateClocks();
+
   updateTheme();
+
   updateUpcoming();
 
   if (now.toDateString() !== previousDate) {
@@ -2775,7 +4688,9 @@ function updateDashboard() {
     weekOffset = 0;
 
     drawCalendar();
+
     loadCalendar();
+
     loadWeather();
 
   }
@@ -2783,7 +4698,7 @@ function updateDashboard() {
 }
 
 /* =========================================================
-   START DASHBOARD
+   INITIALIZE DASHBOARD
    ========================================================= */
 
 initializeCities();
@@ -2791,64 +4706,87 @@ initializeCities();
 nextPhoto();
 
 updateTheme();
+
 updateClocks();
 
 drawCalendar();
+
 updateUpcoming();
 
 loadCalendar();
+
 loadWeather();
 
-/* Update clock and countdown every 10 seconds */
+/* Update clocks and countdowns */
 
 setInterval(
+
   updateDashboard,
+
   10000
+
 );
 
-/* Refresh event display every minute */
+/* Refresh calendar appearance */
 
 setInterval(
+
   drawCalendar,
+
   60000
+
 );
 
 /* Rotate background photography */
 
 setInterval(
+
   nextPhoto,
+
   PHOTO_SECONDS * 1000
+
 );
 
 /* Refresh Google Calendar */
 
 setInterval(
+
   loadCalendar,
+
   CALENDAR_MINUTES * 60 * 1000
+
 );
 
 /* Refresh weather */
 
 setInterval(
+
   loadWeather,
+
   WEATHER_MINUTES * 60 * 1000
+
 );
 
-/* Refresh immediately when the display wakes up */
+/* Refresh when the display wakes */
 
 document.addEventListener(
+
   "visibilitychange",
+
   () => {
 
     if (!document.hidden) {
 
       updateDashboard();
+
       loadCalendar();
+
       loadWeather();
 
     }
 
   }
+
 );
 
 /* Recover automatically after losing internet */
@@ -2856,6 +4794,7 @@ document.addEventListener(
 window.addEventListener("online", () => {
 
   loadCalendar();
+
   loadWeather();
 
 });
@@ -2863,4 +4802,5 @@ window.addEventListener("online", () => {
 </script>
 
 </body>
+
 </html>
