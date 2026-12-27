@@ -2544,7 +2544,15 @@ body.night #wash {
   }
 
 }
+#city-0 {
+  display: none !important;
+}
 
+#city-3 {
+  order: -1;
+  border-left: none !important;
+}
+      
 </style>
 
 </head>
@@ -2789,11 +2797,18 @@ const CITIES = [
     tz: "America/Los_Angeles"
   },
 
-  {
+   {
     name: "Hong Kong",
     lat: 22.3193,
     lon: 114.1694,
     tz: "Asia/Hong_Kong"
+  },
+
+  {
+    name: "New York",
+    lat: 40.7128,
+    lon: -74.0060,
+    tz: "America/New_York"
   }
 
 ];
