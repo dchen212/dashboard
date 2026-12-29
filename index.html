@@ -4351,6 +4351,1556 @@ document.addEventListener("visibilitychange",()=>{
 window.addEventListener("online",refreshAll);
 
 </script>
+<!-- ======================================================
+     V2.4 — ANIMATED FORECAST PANELS
+     Transparent weather illustrations
+     ====================================================== -->
 
+<style>
+
+/* Forecast row animation container */
+
+.forecast-row {
+
+  position: relative;
+
+  isolation: isolate;
+
+  overflow: hidden;
+
+}
+
+/* Preserve existing foreground information */
+
+.forecast-row > .forecast-icon,
+.forecast-row > .forecast-details,
+.forecast-row > .forecast-temperatures {
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+/* Transparent animation layer */
+
+.forecast-scene {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  background: transparent !important;
+
+  border: none;
+
+  box-shadow: none;
+
+  color: #ffffff;
+
+  opacity: .42;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 24%,
+    rgba(0,0,0,.25) 34%,
+    black 44%,
+    black 72%,
+    rgba(0,0,0,.35) 82%,
+    transparent 92%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 24%,
+    rgba(0,0,0,.25) 34%,
+    black 44%,
+    black 72%,
+    rgba(0,0,0,.35) 82%,
+    transparent 92%
+  );
+
+}
+
+/* Individual weather illustrations */
+
+.scene-element {
+
+  position: absolute;
+
+  display: block;
+
+  pointer-events: none;
+
+  background: transparent;
+
+}
+
+.scene-element svg {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  overflow: visible;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 2.5;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+
+}
+
+/* ======================================================
+   CLOUDS
+   ====================================================== */
+
+.scene-cloud {
+
+  width: 10%;
+
+  aspect-ratio: 1.6;
+
+  animation:
+    sceneCloudDrift
+    var(--duration, 26s)
+    ease-in-out
+    infinite
+    alternate;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+@keyframes sceneCloudDrift {
+
+  0% {
+
+    transform: translate3d(-35%, 0, 0);
+
+  }
+
+  50% {
+
+    transform: translate3d(5%, -6%, 0);
+
+  }
+
+  100% {
+
+    transform: translate3d(45%, 3%, 0);
+
+  }
+
+}
+
+/* ======================================================
+   WIND
+   ====================================================== */
+
+.scene-gust {
+
+  width: 13%;
+
+  aspect-ratio: 2.7;
+
+  animation:
+    sceneWindSweep
+    var(--duration, 8s)
+    ease-in-out
+    infinite;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+@keyframes sceneWindSweep {
+
+  0% {
+
+    transform: translate3d(-85%, 0, 0);
+
+    opacity: 0;
+
+  }
+
+  20% {
+
+    opacity: .85;
+
+  }
+
+  55% {
+
+    opacity: 1;
+
+  }
+
+  85% {
+
+    opacity: .65;
+
+  }
+
+  100% {
+
+    transform: translate3d(95%, 0, 0);
+
+    opacity: 0;
+
+  }
+
+}
+
+/* ======================================================
+   RAIN AND DRIZZLE
+   ====================================================== */
+
+.scene-rain {
+
+  position: absolute;
+
+  top: -20%;
+
+  width: 2px;
+
+  height: var(--length, 12%);
+
+  border-radius: 10px;
+
+  background: currentColor;
+
+  transform-origin: center;
+
+  animation:
+    sceneRainFall
+    var(--duration, 1.7s)
+    linear
+    infinite;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+@keyframes sceneRainFall {
+
+  0% {
+
+    top: -20%;
+
+    transform:
+      translateX(0)
+      rotate(var(--angle, 14deg));
+
+    opacity: 0;
+
+  }
+
+  15% {
+
+    opacity: .85;
+
+  }
+
+  75% {
+
+    opacity: .85;
+
+  }
+
+  100% {
+
+    top: 115%;
+
+    transform:
+      translateX(var(--drift, -12px))
+      rotate(var(--angle, 14deg));
+
+    opacity: 0;
+
+  }
+
+}
+
+/* ======================================================
+   SNOW
+   ====================================================== */
+
+.scene-snow {
+
+  width: 2.5%;
+
+  aspect-ratio: 1;
+
+  top: -15%;
+
+  animation:
+    sceneSnowFall
+    var(--duration, 6s)
+    linear
+    infinite;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+@keyframes sceneSnowFall {
+
+  0% {
+
+    top: -15%;
+
+    transform:
+      translateX(0)
+      rotate(0deg);
+
+    opacity: 0;
+
+  }
+
+  15% {
+
+    opacity: .95;
+
+  }
+
+  35% {
+
+    transform:
+      translateX(8px)
+      rotate(45deg);
+
+  }
+
+  65% {
+
+    transform:
+      translateX(-7px)
+      rotate(100deg);
+
+  }
+
+  85% {
+
+    opacity: .85;
+
+  }
+
+  100% {
+
+    top: 115%;
+
+    transform:
+      translateX(5px)
+      rotate(150deg);
+
+    opacity: 0;
+
+  }
+
+}
+
+/* ======================================================
+   SUNSHINE
+   ====================================================== */
+
+.scene-sun {
+
+  width: 9%;
+
+  aspect-ratio: 1;
+
+}
+
+.scene-sun-rays {
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+
+  animation:
+    sceneSunRotate
+    32s
+    linear
+    infinite;
+
+}
+
+.scene-sun-center {
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+
+  animation:
+    sceneSunPulse
+    5s
+    ease-in-out
+    infinite;
+
+}
+
+@keyframes sceneSunRotate {
+
+  to {
+
+    transform: rotate(360deg);
+
+  }
+
+}
+
+@keyframes sceneSunPulse {
+
+  0%, 100% {
+
+    transform: scale(1);
+
+    opacity: .85;
+
+  }
+
+  50% {
+
+    transform: scale(1.12);
+
+    opacity: 1;
+
+  }
+
+}
+
+/* ======================================================
+   FOG
+   ====================================================== */
+
+.scene-fog {
+
+  width: 20%;
+
+  height: 2px;
+
+  border-radius: 12px;
+
+  background: currentColor;
+
+  animation:
+    sceneFogDrift
+    var(--duration, 12s)
+    ease-in-out
+    infinite
+    alternate;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+@keyframes sceneFogDrift {
+
+  0% {
+
+    transform: translateX(-25%);
+
+    opacity: .35;
+
+  }
+
+  50% {
+
+    opacity: .95;
+
+  }
+
+  100% {
+
+    transform: translateX(30%);
+
+    opacity: .45;
+
+  }
+
+}
+
+/* ======================================================
+   LIGHTNING
+   ====================================================== */
+
+.scene-bolt {
+
+  width: 4%;
+
+  aspect-ratio: .65;
+
+  animation:
+    sceneLightning
+    8s
+    linear
+    infinite;
+
+  animation-delay: var(--delay, 0s);
+
+}
+
+@keyframes sceneLightning {
+
+  0%, 65%, 72%, 80%, 100% {
+
+    opacity: .15;
+
+  }
+
+  67%, 75% {
+
+    opacity: 1;
+
+  }
+
+}
+
+/* ======================================================
+   SMALLER DISPLAYS
+   ====================================================== */
+
+@media (max-width: 1250px) {
+
+  .forecast-scene {
+
+    opacity: .45;
+
+  }
+
+  .scene-rain {
+
+    width: 1.5px;
+
+  }
+
+}
+
+/* Portrait forecast cards */
+
+@media (max-aspect-ratio: 6/5),
+       (max-width: 760px) {
+
+  .forecast-scene {
+
+    opacity: .22;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 25%,
+      black 70%,
+      transparent
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 25%,
+      black 70%,
+      transparent
+    );
+
+  }
+
+  .scene-cloud {
+
+    width: 24%;
+
+  }
+
+  .scene-gust {
+
+    width: 28%;
+
+  }
+
+  .scene-sun {
+
+    width: 22%;
+
+  }
+
+  .scene-snow {
+
+    width: 6%;
+
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .forecast-scene * {
+
+    animation: none !important;
+
+  }
+
+  .scene-rain,
+  .scene-snow {
+
+    top: var(--rest-position, 50%);
+
+  }
+
+}
+
+</style>
+
+<script>
+
+/* ======================================================
+   ANIMATED FORECAST ENGINE
+   ====================================================== */
+
+(function () {
+
+  "use strict";
+
+  /* ----------------------------------------------------
+     WEATHER ILLUSTRATIONS
+     ---------------------------------------------------- */
+
+  const illustrations = {
+
+    cloud: `
+
+      <svg
+        viewBox="0 0 68 42"
+        aria-hidden="true">
+
+        <path d="
+          M15 36
+          A11 11 0 0 1 15 14
+          A17 17 0 0 1 48 16
+          A10 10 0 0 1 50 36
+          Z
+        "/>
+
+      </svg>
+
+    `,
+
+    wind: `
+
+      <svg
+        viewBox="0 0 84 32"
+        aria-hidden="true">
+
+        <path d="
+          M4 13
+          H63
+          A7 7 0 1 0 56 6
+        "/>
+
+        <path d="
+          M14 22
+          H72
+          A5 5 0 1 1 67 27
+        "/>
+
+        <path d="
+          M2 29
+          H38
+        "/>
+
+      </svg>
+
+    `,
+
+    sun: `
+
+      <svg
+        viewBox="0 0 64 64"
+        aria-hidden="true">
+
+        <g class="scene-sun-rays">
+
+          <path d="
+            M32 3 V10
+            M32 54 V61
+            M3 32 H10
+            M54 32 H61
+            M11.5 11.5 L16.5 16.5
+            M47.5 47.5 L52.5 52.5
+            M11.5 52.5 L16.5 47.5
+            M47.5 16.5 L52.5 11.5
+          "/>
+
+        </g>
+
+        <circle
+          class="scene-sun-center"
+          cx="32"
+          cy="32"
+          r="14"
+        />
+
+      </svg>
+
+    `,
+
+    snow: `
+
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true">
+
+        <path d="
+          M12 2 V22
+          M3.3 7 L20.7 17
+          M3.3 17 L20.7 7
+        "/>
+
+        <path d="
+          M9 4 L12 7 L15 4
+          M9 20 L12 17 L15 20
+        "/>
+
+      </svg>
+
+    `,
+
+    lightning: `
+
+      <svg
+        viewBox="0 0 32 48"
+        aria-hidden="true">
+
+        <path d="
+          M19 2
+          L5 26
+          H15
+          L11 46
+          L28 19
+          H18
+          Z
+        "/>
+
+      </svg>
+
+    `
+
+  };
+
+  /* ----------------------------------------------------
+     RANDOMIZATION
+     ---------------------------------------------------- */
+
+  function random(min, max) {
+
+    return min + Math.random() * (max - min);
+
+  }
+
+  /* ----------------------------------------------------
+     CREATE ELEMENT
+     ---------------------------------------------------- */
+
+  function createElement(
+    container,
+    className,
+    left,
+    top,
+    artwork = ""
+  ) {
+
+    const element = document.createElement("div");
+
+    element.className =
+      "scene-element " + className;
+
+    element.style.left = left + "%";
+
+    if (top !== null) {
+
+      element.style.top = top + "%";
+
+    }
+
+    element.innerHTML = artwork;
+
+    container.appendChild(element);
+
+    return element;
+
+  }
+
+  /* ----------------------------------------------------
+     CLOUD GENERATOR
+     ---------------------------------------------------- */
+
+  function addCloud(
+    container,
+    left,
+    top,
+    size = 10,
+    windy = false
+  ) {
+
+    const cloud = createElement(
+
+      container,
+
+      "scene-cloud",
+
+      left,
+
+      top,
+
+      illustrations.cloud
+
+    );
+
+    cloud.style.width = size + "%";
+
+    cloud.style.setProperty(
+
+      "--duration",
+
+      random(
+
+        windy ? 10 : 20,
+
+        windy ? 16 : 32
+
+      ) + "s"
+
+    );
+
+    cloud.style.setProperty(
+
+      "--delay",
+
+      "-" + random(0,24) + "s"
+
+    );
+
+    cloud.style.opacity =
+      random(.65,1).toFixed(2);
+
+  }
+
+  /* ----------------------------------------------------
+     WIND GENERATOR
+     ---------------------------------------------------- */
+
+  function addWind(
+    container,
+    left,
+    top,
+    duration = 8
+  ) {
+
+    const wind = createElement(
+
+      container,
+
+      "scene-gust",
+
+      left,
+
+      top,
+
+      illustrations.wind
+
+    );
+
+    wind.style.setProperty(
+
+      "--duration",
+
+      duration + "s"
+
+    );
+
+    wind.style.setProperty(
+
+      "--delay",
+
+      "-" + random(0,duration) + "s"
+
+    );
+
+  }
+
+  /* ----------------------------------------------------
+     RAIN GENERATOR
+     ---------------------------------------------------- */
+
+  function addRain(
+    container,
+    count,
+    drizzle = false,
+    windy = false
+  ) {
+
+    for (let i = 0; i < count; i++) {
+
+      const drop = createElement(
+
+        container,
+
+        "scene-rain",
+
+        random(28,91),
+
+        null
+
+      );
+
+      const duration = drizzle
+
+        ? random(2.3,3.8)
+
+        : random(1.1,2.1);
+
+      const length = drizzle
+
+        ? random(5,8)
+
+        : random(9,16);
+
+      drop.style.setProperty(
+
+        "--duration",
+
+        duration + "s"
+
+      );
+
+      drop.style.setProperty(
+
+        "--delay",
+
+        "-" + random(0,duration) + "s"
+
+      );
+
+      drop.style.setProperty(
+
+        "--length",
+
+        length + "%"
+
+      );
+
+      drop.style.setProperty(
+
+        "--angle",
+
+        windy ? "24deg" : "10deg"
+
+      );
+
+      drop.style.setProperty(
+
+        "--drift",
+
+        windy ? "-28px" : "-9px"
+
+      );
+
+      drop.style.setProperty(
+
+        "--rest-position",
+
+        random(10,85) + "%"
+
+      );
+
+    }
+
+  }
+
+  /* ----------------------------------------------------
+     SNOW GENERATOR
+     ---------------------------------------------------- */
+
+  function addSnow(container,count) {
+
+    for (let i = 0; i < count; i++) {
+
+      const snow = createElement(
+
+        container,
+
+        "scene-snow",
+
+        random(28,88),
+
+        null,
+
+        illustrations.snow
+
+      );
+
+      const duration = random(4.5,8);
+
+      snow.style.width =
+        random(1.6,3.2) + "%";
+
+      snow.style.setProperty(
+
+        "--duration",
+
+        duration + "s"
+
+      );
+
+      snow.style.setProperty(
+
+        "--delay",
+
+        "-" + random(0,duration) + "s"
+
+      );
+
+      snow.style.setProperty(
+
+        "--rest-position",
+
+        random(10,85) + "%"
+
+      );
+
+    }
+
+  }
+
+  /* ----------------------------------------------------
+     SUN GENERATOR
+     ---------------------------------------------------- */
+
+  function addSun(
+    container,
+    left,
+    top,
+    size = 9
+  ) {
+
+    const sun = createElement(
+
+      container,
+
+      "scene-sun",
+
+      left,
+
+      top,
+
+      illustrations.sun
+
+    );
+
+    sun.style.width = size + "%";
+
+    const rays =
+      sun.querySelector(".scene-sun-rays");
+
+    if (rays) {
+
+      rays.style.animationDelay =
+        "-" + random(0,25) + "s";
+
+    }
+
+  }
+
+  /* ----------------------------------------------------
+     FOG GENERATOR
+     ---------------------------------------------------- */
+
+  function addFog(container) {
+
+    const positions = [
+
+      [32,22,15],
+
+      [48,38,20],
+
+      [61,55,16],
+
+      [35,73,23],
+
+      [68,25,12],
+
+      [51,83,17]
+
+    ];
+
+    positions.forEach(position => {
+
+      const fog = createElement(
+
+        container,
+
+        "scene-fog",
+
+        position[0],
+
+        position[1]
+
+      );
+
+      fog.style.width =
+        position[2] + "%";
+
+      fog.style.setProperty(
+
+        "--duration",
+
+        random(9,17) + "s"
+
+      );
+
+      fog.style.setProperty(
+
+        "--delay",
+
+        "-" + random(0,12) + "s"
+
+      );
+
+    });
+
+  }
+
+  /* ----------------------------------------------------
+     LIGHTNING GENERATOR
+     ---------------------------------------------------- */
+
+  function addLightning(
+    container,
+    left,
+    top
+  ) {
+
+    const bolt = createElement(
+
+      container,
+
+      "scene-bolt",
+
+      left,
+
+      top,
+
+      illustrations.lightning
+
+    );
+
+    bolt.style.setProperty(
+
+      "--delay",
+
+      "-" + random(0,8) + "s"
+
+    );
+
+  }
+
+  /* ----------------------------------------------------
+     BUILD WEATHER SCENE
+     ---------------------------------------------------- */
+
+  function buildScene(row,code,gust,index) {
+
+    const existing = row.querySelector(
+      ".forecast-scene"
+    );
+
+    if (existing) {
+
+      existing.remove();
+
+    }
+
+    const scene = document.createElement("div");
+
+    scene.className = "forecast-scene";
+
+    scene.setAttribute("aria-hidden","true");
+
+    row.appendChild(scene);
+
+    const windy = gust >= 20;
+
+    // Prevent identical neighboring rows.
+
+    const variation =
+      index % 2 === 0 ? 0 : 7;
+
+    /* CLEAR */
+
+    if (code === 0) {
+
+      addSun(scene,38,18,8);
+
+      addSun(scene,55,44,7);
+
+      addSun(scene,70,14,9);
+
+    }
+
+    /* MOSTLY CLEAR */
+
+    else if (code === 1) {
+
+      addSun(scene,43,18,9);
+
+      addCloud(scene,56,50,9,windy);
+
+      addSun(scene,70,28,7);
+
+    }
+
+    /* PARTLY CLOUDY */
+
+    else if (code === 2) {
+
+      addCloud(scene,34,48,9,windy);
+
+      addSun(scene,51,12,9);
+
+      addCloud(scene,63,48,11,windy);
+
+      addCloud(scene,76,18,7,windy);
+
+    }
+
+    /* OVERCAST */
+
+    else if (code === 3) {
+
+      addCloud(
+        scene,
+        34,
+        27 + variation,
+        10,
+        windy
+      );
+
+      addCloud(
+        scene,
+        52,
+        55 - variation,
+        8,
+        windy
+      );
+
+      addCloud(
+        scene,
+        66,
+        16 + variation,
+        10,
+        windy
+      );
+
+      if (!windy) {
+
+        addCloud(
+          scene,
+          77,
+          58,
+          7,
+          false
+        );
+
+      }
+
+    }
+
+    /* FOG */
+
+    else if (code === 45 || code === 48) {
+
+      addFog(scene);
+
+    }
+
+    /* DRIZZLE */
+
+    else if (
+
+      code >= 51 && code <= 57
+
+    ) {
+
+      addCloud(scene,39,17,10,windy);
+
+      addCloud(scene,63,27,9,windy);
+
+      const drops =
+
+        code === 51 ? 7 :
+
+        code === 53 ? 10 :
+
+        13;
+
+      addRain(scene,drops,true,windy);
+
+    }
+
+    /* RAIN */
+
+    else if (
+
+      (code >= 61 && code <= 67) ||
+
+      (code >= 80 && code <= 82)
+
+    ) {
+
+      addCloud(scene,34,14,9,windy);
+
+      addCloud(scene,52,8,10,windy);
+
+      addCloud(scene,69,19,9,windy);
+
+      let drops = 15;
+
+      if ([61,80].includes(code)) {
+
+        drops = 11;
+
+      }
+
+      if ([65,67,82].includes(code)) {
+
+        drops = 25;
+
+      }
+
+      addRain(scene,drops,false,windy);
+
+    }
+
+    /* SNOW */
+
+    else if (
+
+      (code >= 71 && code <= 77) ||
+
+      code === 85 ||
+
+      code === 86
+
+    ) {
+
+      addCloud(scene,36,12,10,windy);
+
+      addCloud(scene,62,15,10,windy);
+
+      let flakes = 12;
+
+      if (code === 75 || code === 86) {
+
+        flakes = 20;
+
+      }
+
+      if (code === 71) {
+
+        flakes = 8;
+
+      }
+
+      addSnow(scene,flakes);
+
+    }
+
+    /* THUNDERSTORMS */
+
+    else if (code >= 95) {
+
+      addCloud(scene,34,10,11,true);
+
+      addCloud(scene,53,15,10,true);
+
+      addCloud(scene,69,8,11,true);
+
+      addRain(scene,16,false,true);
+
+      addLightning(scene,44,42);
+
+      addLightning(scene,65,48);
+
+    }
+
+    /* WIND OVERLAY */
+
+    if (windy) {
+
+      const speed =
+
+        gust >= 40 ? 4 :
+
+        gust >= 30 ? 5.5 :
+
+        7.5;
+
+      addWind(
+
+        scene,
+
+        43,
+
+        20 + variation,
+
+        speed
+
+      );
+
+      addWind(
+
+        scene,
+
+        68,
+
+        62 - variation,
+
+        speed + 2
+
+      );
+
+    }
+
+  }
+
+  /* ----------------------------------------------------
+     ATTACH ANIMATIONS TO EXISTING FORECAST
+     ---------------------------------------------------- */
+
+  function enhanceForecast() {
+
+    if (
+
+      typeof dailyWeather === "undefined" ||
+
+      !dailyWeather ||
+
+      !dailyWeather.weather_code
+
+    ) {
+
+      return;
+
+    }
+
+    const rows = document.querySelectorAll(
+
+      "#forecast .forecast-row"
+
+    );
+
+    rows.forEach((row,index) => {
+
+      if (row.querySelector(".forecast-scene")) {
+
+        return;
+
+      }
+
+      const dayIndex = index + 1;
+
+      const code = Number(
+
+        dailyWeather.weather_code[dayIndex]
+
+      );
+
+      const gust =
+
+        dailyWeather.wind_gusts_10m_max
+
+          ? Number(
+
+              dailyWeather
+                .wind_gusts_10m_max[dayIndex]
+
+            ) || 0
+
+          : 0;
+
+      buildScene(
+
+        row,
+
+        code,
+
+        gust,
+
+        index
+
+      );
+
+    });
+
+  }
+
+  /* ----------------------------------------------------
+     AUTOMATICALLY REBUILD WHEN WEATHER REFRESHES
+     ---------------------------------------------------- */
+
+  const forecastContainer =
+
+    document.getElementById("forecast");
+
+  if (forecastContainer) {
+
+    const observer = new MutationObserver(
+
+      () => {
+
+        enhanceForecast();
+
+      }
+
+    );
+
+    observer.observe(
+
+      forecastContainer,
+
+      {
+
+        childList: true,
+
+        subtree: false
+
+      }
+
+    );
+
+    enhanceForecast();
+
+  }
+
+})();
+
+</script>
+
+<!-- END V2.4 ANIMATED FORECAST PANELS -->
 </body>
 </html>
